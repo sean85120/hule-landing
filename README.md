@@ -13,7 +13,7 @@ The app itself lives in `sean85120/Taimah-calculator`.
 
 ## Deploy
 
-Pushing to `main` runs `.github/workflows/pages.yml`, which builds, tests and publishes `dist/` to GitHub Pages. Set the custom domain `hule.kairosaitech.com` in the repository's Pages settings, with a CNAME record `hule` pointing to `sean85120.github.io`. Pages must not gain analytics or script injection: the privacy page says the site has none.
+Pushing to `main` runs `.github/workflows/pages.yml`, which builds, tests and publishes `dist/` to GitHub Pages. Set the custom domain `hule.kairosaitech.com` in the repository's Pages settings, with a CNAME record `hule` pointing to `sean85120.github.io`. Before the first push to `main`, enable Pages with source "GitHub Actions" (a private repo needs a paid plan) and tick Enforce HTTPS once the domain is verified. Pages must not gain analytics or script injection: the privacy page says the site has none.
 
 ## After changing copy
 
