@@ -39,3 +39,29 @@ test("policy text is in the markup", () => {
   assert.match(read("privacy/index.html"), /不收集、不上傳任何個人資料/);
   assert.match(read("support/index.html"), /support@kairosaitech\.com/);
 });
+
+test("the product name keeps its space", () => {
+  for (const file of files) assert.doesNotMatch(read(file), /胡了完整版/, file);
+});
+
+test("pages load nothing from another origin and run no code", () => {
+  const sameOrigin = /^(\/(?!\/)|#|mailto:)/;
+  for (const file of files) {
+    const html = read(file);
+    assert.doesNotMatch(
+      html,
+      /<(script|iframe|object|embed|form|base)\b|http-equiv|\sstyle=|<style\b|\son\w+=/i,
+      file,
+    );
+    for (const [, tag] of html.matchAll(/<((?!a\s)[a-z][^>]*)>/gi)) {
+      for (const [, url] of tag.matchAll(/\s(?:href|src|srcset|poster)="([^"]*)"/gi)) {
+        assert.match(url, sameOrigin, `${file} loads ${url}`);
+      }
+    }
+  }
+  const css = readFileSync(path.join(dist, "styles.css"), "utf8");
+  assert.doesNotMatch(css, /@import/i);
+  for (const [, url] of css.matchAll(/url\(\s*["']?([^"')]*)/gi)) {
+    assert.match(url, sameOrigin, `styles.css loads ${url}`);
+  }
+});
