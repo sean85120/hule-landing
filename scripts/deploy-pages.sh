@@ -5,7 +5,7 @@ cd "$(dirname "$0")/.."
 branch=gh-pages
 domain=hule.kairosaitech.com
 
-if [ -n "$(git status --porcelain)" ]; then
+if [ -n "$(git status --porcelain)" ] || [ -n "$(git status --porcelain --ignored -- public src)" ]; then
   echo "working tree is not clean" >&2
   exit 1
 fi
@@ -15,12 +15,20 @@ npm test
 
 source_sha=$(git rev-parse --short HEAD)
 work=$(mktemp -d)
-git fetch -q origin
-if git ls-remote --exit-code --heads origin "$branch" >/dev/null; then
-  git worktree add -q -B "$branch" "$work" "origin/$branch"
+cleanup() {
+  git worktree remove --force "$work" 2>/dev/null || true
+  rm -rf "$work"
+  git worktree prune
+  git branch -qD "deploy-$$" 2>/dev/null || true
+}
+trap cleanup EXIT
+
+git fetch -q --prune origin
+if git rev-parse -q --verify "refs/remotes/origin/$branch" >/dev/null; then
+  git worktree add -q --detach "$work" "origin/$branch"
 else
   git worktree add -q --detach "$work"
-  git -C "$work" checkout -q --orphan "$branch"
+  git -C "$work" checkout -q --orphan "deploy-$$"
   git -C "$work" rm -rfq .
 fi
 
@@ -34,6 +42,5 @@ if git -C "$work" diff --cached --quiet; then
   echo "nothing to deploy"
 else
   git -C "$work" commit -q -m "deploy $source_sha"
-  git -C "$work" push origin "$branch"
+  git -C "$work" push origin "HEAD:refs/heads/$branch"
 fi
-git worktree remove "$work"
