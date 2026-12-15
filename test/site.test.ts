@@ -65,3 +65,11 @@ test("pages load nothing from another origin and run no code", () => {
     assert.match(url, sameOrigin, `styles.css loads ${url}`);
   }
 });
+
+test("purchase wording describes the subscription and the buyout", () => {
+  const text = files.map(read).join("\n");
+  assert.match(text, /自動續訂/);
+  assert.match(text, /訂閱項目/);
+  assert.match(text, /買斷/);
+  assert.doesNotMatch(text, /非訂閱|不是訂閱|一次性購買|一次購買|one-time (in-app )?purchase/i);
+});
