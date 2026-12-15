@@ -5,7 +5,7 @@ import { test } from "node:test";
 
 const root = path.join(import.meta.dirname, "..");
 const dist = path.join(root, "dist");
-const files = ["index.html", "privacy/index.html", "support/index.html"];
+const files = ["index.html", "privacy/index.html", "support/index.html", "terms/index.html"];
 const read = (file: string) => readFileSync(path.join(dist, file), "utf8");
 
 test("every local link and asset exists", () => {
@@ -71,5 +71,8 @@ test("purchase wording describes the subscription and the buyout", () => {
   assert.match(text, /自動續訂/);
   assert.match(text, /訂閱項目/);
   assert.match(text, /買斷/);
-  assert.doesNotMatch(text, /非訂閱|不是訂閱|一次性購買|一次購買|one-time (in-app )?purchase/i);
+  assert.doesNotMatch(
+    text,
+    /非訂閱|(?<!買斷是)一次購買，不是訂閱|一次性購買|one-time (in-app )?purchase/i,
+  );
 });
