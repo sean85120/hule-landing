@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Marketing, privacy and support pages for the 胡了 iOS app, built as plain static HTML into `dist/`. The app lives in `sean85120/Taimah-calculator`. Site copy is Traditional Chinese (zh-Hant-TW) with English summaries on the privacy and support pages.
+Marketing, privacy, terms and support pages for the 胡了 iOS app, built as plain static HTML into `dist/`. The app lives in `sean85120/Taimah-calculator`. Site copy is Traditional Chinese (zh-Hant-TW) with English summaries on the privacy, terms and support pages.
 
 ## Commands
 
@@ -40,7 +40,7 @@ While `APP_STORE_URL` is empty the page says the app is coming soon.
   npm run build
   ```
 
-- The privacy and support text is a copy of `src/routes/privacy.tsx` and `support.tsx` in the app repo, which also has its own copy in `PrivacyView.swift`. A policy change has to reach all three.
+- The privacy and support text is a copy of `src/routes/privacy.tsx` and `support.tsx` in the app repo, which also has its own copy in `PrivacyView.swift`. A policy change has to reach all three. `terms.html` copies `TermsView` in `SettingsView.swift` and the renewal disclosure in `PaywallView.swift`.
 
 ## Rules the tests enforce
 

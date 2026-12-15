@@ -1,6 +1,6 @@
 # 胡了 landing page
 
-Marketing, privacy and support pages for the 胡了 iOS app. Plain static HTML, built into `dist/`.
+Marketing, privacy, terms and support pages for the 胡了 iOS app. Plain static HTML, built into `dist/`.
 
 The app itself lives in `sean85120/Taimah-calculator`.
 
@@ -34,4 +34,4 @@ Set `APP_STORE_URL` in `scripts/build.ts` once the app is live. While it is empt
 
 ## Legal text
 
-The privacy and support text is a copy of `src/routes/privacy.tsx` and `support.tsx` in the app repo, and the app has its own copy in `PrivacyView.swift`. A policy change has to reach all three.
+The privacy and support text is a copy of `src/routes/privacy.tsx` and `support.tsx` in the app repo, and the app has its own copy in `PrivacyView.swift`. A policy change has to reach all three. `terms.html` copies `TermsView` in `SettingsView.swift` and the renewal disclosure in `PaywallView.swift`.
