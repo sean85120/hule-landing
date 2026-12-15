@@ -11,6 +11,10 @@ The app itself lives in `sean85120/Taimah-calculator`.
 - `npm run lint`, `npm run typecheck`, `npm run format`.
 - Preview: `npm run build && python3 -m http.server -d dist 8080`.
 
+## Deploy
+
+Pushing to `main` runs `.github/workflows/pages.yml`, which builds, tests and publishes `dist/` to GitHub Pages. Set the custom domain `hule.kairosaitech.com` in the repository's Pages settings, with a CNAME record `hule` pointing to `sean85120.github.io`. Before the first push to `main`, enable Pages with source "GitHub Actions" (a private repo needs a paid plan) and tick Enforce HTTPS once the domain is verified. Pages must not gain analytics or script injection: the privacy page says the site has none.
+
 ## After changing copy
 
 The heading font is a subset of Noto Serif TC (OFL, see `public/fonts/OFL.txt`). Download `NotoSerifTC[wght].ttf` from Google Fonts, then:
