@@ -1,0 +1,33 @@
+# 胡了 landing page
+
+Marketing, privacy and support pages for the 胡了 iOS app. Plain static HTML, built into `dist/`.
+
+The app itself lives in `sean85120/Taimah-calculator`.
+
+## Commands
+
+- `npm run build` writes the site to `dist/`.
+- `npm test` checks the built pages: links resolve, the font covers every character, no photo claims.
+- `npm run lint`, `npm run typecheck`, `npm run format`.
+- Preview: `npm run build && python3 -m http.server -d dist 8080`.
+
+## After changing copy
+
+The heading font is a subset of Noto Serif TC (OFL, see `public/fonts/OFL.txt`). Download `NotoSerifTC[wght].ttf` from Google Fonts, then:
+
+    npm run build
+    uv run --no-project --with fonttools --with brotli python scripts/subset-font.py <path to the ttf>
+
+## Screenshots
+
+Take them in the app repo with `scripts/ios-screenshots.sh <dir> light` and again with `dark`, then:
+
+    scripts/import-screenshots.sh <light dir> <dark dir>
+
+## App Store link
+
+Set `APP_STORE_URL` in `scripts/build.ts` once the app is live. While it is empty the page says it is coming soon.
+
+## Legal text
+
+The privacy and support text is a copy of `src/routes/privacy.tsx` and `support.tsx` in the app repo, and the app has its own copy in `PrivacyView.swift`. A policy change has to reach all three.
