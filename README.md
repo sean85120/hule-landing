@@ -11,6 +11,10 @@ The app itself lives in `sean85120/Taimah-calculator`.
 - `npm run lint`, `npm run typecheck`, `npm run format`.
 - Preview: `npm run build && python3 -m http.server -d dist 8080`.
 
+## Deploy
+
+Railway builds the `Dockerfile`, and Caddy serves `dist/` at `hule.kairosaitech.com`. Turn on no analytics or script injection at the host: the privacy page says the site has none.
+
 ## After changing copy
 
 The heading font is a subset of Noto Serif TC (OFL, see `public/fonts/OFL.txt`). Download `NotoSerifTC[wght].ttf` from Google Fonts, then:
