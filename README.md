@@ -13,7 +13,7 @@ The app itself lives in `sean85120/Taimah-calculator`.
 
 ## Deploy
 
-Railway builds the `Dockerfile`, and Caddy serves `dist/` at `hule.kairosaitech.com`. Turn on no analytics or script injection at the host: the privacy page says the site has none.
+Pushing to `main` runs `.github/workflows/pages.yml`, which builds, tests and publishes `dist/` to GitHub Pages. Set the custom domain `hule.kairosaitech.com` in the repository's Pages settings, with a CNAME record `hule` pointing to `sean85120.github.io`. Pages must not gain analytics or script injection: the privacy page says the site has none.
 
 ## After changing copy
 
