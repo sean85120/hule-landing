@@ -27,6 +27,13 @@ const pages = [
     heading: "隱私權政策",
   },
   {
+    source: "terms",
+    target: "terms/index.html",
+    title: "使用條款｜胡了",
+    description: "胡了 App 的使用條款、完整版與訂閱說明。",
+    heading: "使用條款",
+  },
+  {
     source: "support",
     target: "support/index.html",
     title: "支援｜胡了",
@@ -60,6 +67,7 @@ const layout = (page: (typeof pages)[number]) => {
 <nav aria-label="主要">
 <a href="/support/">支援</a>
 <a href="/privacy/">隱私權政策</a>
+<a href="/terms/">使用條款</a>
 </nav>
 </header>
 ${main}
