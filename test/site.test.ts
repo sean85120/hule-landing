@@ -212,8 +212,37 @@ test("the rule table lists all 40 rules once each, grouped by tai", () => {
   const names = groups.flatMap((g) => [...g.matchAll(/<dt>(.*?)<\/dt>/g)].map((m) => m[1]));
   assert.equal(names.length, 40);
   assert.equal(new Set(names).size, 40);
-  for (const name of ["清一色", "大三元", "天胡", "平胡", "門清自摸", "莊家"]) {
-    assert.ok(names.includes(name), `rule table lacks ${name}`);
+  const byTai: Record<number, string[]> = {
+    1: "莊家 圈風 門風 風牌 正花 花槓 花牌 三元牌 門清 自摸 槓上開花 海底撈月 河底撈魚 搶槓 獨聽 全求人 明槓".split(
+      " ",
+    ),
+    2: "連莊 槓上自摸 暗槓 平胡 無字無花 三暗刻".split(" "),
+    3: ["門清自摸"],
+    4: "碰碰胡 混一色 小三元".split(" "),
+    5: ["四暗刻"],
+    8: "五暗刻 清一色 字一色 大三元 小四喜 七搶一 八仙過海 天聽 地聽".split(" "),
+    16: ["大四喜", "地胡"],
+    24: ["天胡"],
+  };
+  const found: Record<number, string[]> = {};
+  groups.forEach((g, i) => {
+    found[tais[i]] = [...g.matchAll(/<dt>(.*?)<\/dt>/g)].map((m) => m[1]);
+  });
+  for (const tai of Object.keys(byTai)) {
+    assert.deepEqual(
+      [...(found[Number(tai)] ?? [])].sort(),
+      [...byTai[Number(tai)]].sort(),
+      `${tai} 台`,
+    );
+  }
+});
+
+test("tai numbers stay readable in dark mode", () => {
+  const css = read("styles.css");
+  assert.match(css, /prefers-color-scheme: dark\)\s*{\s*:root\s*{[^}]*--num:\s*#[0-9a-f]{6}/);
+  for (const selector of [".lines b", ".rule-group h3 b"]) {
+    const rule = css.match(new RegExp(`${selector.replace(".", "\\.")}[^{]*{([^}]*)}`))?.[1] ?? "";
+    assert.match(rule, /color:\s*var\(--num\)/, selector);
   }
 });
 

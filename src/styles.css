@@ -14,6 +14,7 @@
   --gold: #70500e;
   --line: rgb(20 80 58 / 0.2);
   --cinnabar: #a8322a;
+  --num: var(--cinnabar);
   --cinnabar-edge: #6f1d18;
   --on-cinnabar: #fbf5e4;
   --tile-edge: #b98a3e;
@@ -27,6 +28,7 @@
     --text: #f6efdc;
     --muted: #b9cdbd;
     --gold: #e2c787;
+    --num: #ff9a88;
     --line: rgb(246 239 220 / 0.16);
   }
 }
@@ -378,7 +380,7 @@ a.store:active {
 .lines b,
 .sample .sum b {
   font-family: var(--serif);
-  color: var(--cinnabar);
+  color: var(--num);
 }
 
 .sample .sum {
@@ -431,7 +433,7 @@ a.store:active {
 }
 
 .rule-group h3 b {
-  color: var(--cinnabar);
+  color: var(--num);
   font-size: 1.7rem;
 }
 
