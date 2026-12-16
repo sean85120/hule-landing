@@ -3,15 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>胡了｜台灣十六張麻將計台</title>
-<meta name="description" content="台灣十六張麻將計台 App。一台一台列給你看，各家該付多少也算好。">
+<title>胡了｜台灣十六張麻將計台 App</title>
+<meta name="description" content="胡了是台灣十六張麻將計台 App：點牌填這一局，一台一台列出名目，各家該付多少也算好。計台免費，不需帳號，也不需要網路。">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#dce8dc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#123a2b" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://hule.kairosaitech.com/">
+<link rel="alternate" hreflang="zh-Hant-TW" href="https://hule.kairosaitech.com/">
+<link rel="alternate" hreflang="x-default" href="https://hule.kairosaitech.com/">
+<meta property="og:site_name" content="胡了">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="胡了｜台灣十六張麻將計台 App">
+<meta property="og:description" content="胡了是台灣十六張麻將計台 App：點牌填這一局，一台一台列出名目，各家該付多少也算好。計台免費，不需帳號，也不需要網路。">
+<meta property="og:url" content="https://hule.kairosaitech.com/">
+<meta property="og:image" content="https://hule.kairosaitech.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="胡了 App 的算台結果畫面">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://hule.kairosaitech.com/#website","name":"\u80e1\u4e86","url":"https://hule.kairosaitech.com/","inLanguage":"zh-Hant-TW"},{"@type":"MobileApplication","@id":"https://hule.kairosaitech.com/#app","name":"\u80e1\u4e86","alternateName":"Hu Le","url":"https://hule.kairosaitech.com/","image":"https://hule.kairosaitech.com/og.png","description":"\u53f0\u7063\u5341\u516d\u5f35\u9ebb\u5c07\u8a08\u53f0 App\u3002\u9ede\u724c\u3001\u586b\u9019\u4e00\u5c40\uff0c\u53f0\u6578\u548c\u5404\u5bb6\u8a72\u4ed8\u591a\u5c11\u99ac\u4e0a\u5217\u51fa\u4f86\u3002","applicationCategory":"UtilitiesApplication","operatingSystem":"iOS","inLanguage":"zh-Hant-TW","isPartOf":{"@id":"https://hule.kairosaitech.com/#website"},"featureList":["\u53f0\u7063\u5341\u516d\u5f35\u9ebb\u5c07\u8a08\u53f0","\u9010\u689d\u5217\u51fa\u53f0\u6578\u540d\u76ee\u8207\u53f0\u6578","\u5404\u5bb6\u61c9\u4ed8\u91d1\u984d","\u81ea\u8a02\u53f0\u6578\u898f\u5247\uff08\u5b8c\u6574\u7248\uff09","\u724c\u5c40\u7d00\u9304\uff08\u5b8c\u6574\u7248\uff09"]}]}</script>
 </head>
 <body>
 <header class="top">
 <a class="brand" href="/">胡了</a>
 <nav aria-label="主要">
+<a href="/#how">怎麼算</a>
+<a href="/#rules">規則</a>
+<a href="/#plans">方案</a>
 <a href="/support/">支援</a>
 <a href="/privacy/">隱私權政策</a>
 <a href="/terms/">使用條款</a>
@@ -25,15 +46,33 @@
     <p class="lead">台灣十六張麻將計台。點牌、填這一局，台數和各家該付多少馬上列出來。</p>
     <p class="actions"><span class="store">即將上架 App Store</span><a class="quiet" href="#how">看怎麼算</a></p>
   </div>
-  <picture class="phone">
-    <source media="(prefers-color-scheme: dark)" srcset="/screens/result-dark.jpg" />
-    <img
-      src="/screens/result-light.jpg"
-      width="600"
-      height="1304"
-      alt="算台結果畫面：台數總計、逐條台數與各家應付金額"
-    />
-  </picture>
+  <div class="stage">
+    <div class="phone cycle">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="/screens/result-dark.jpg" />
+        <img
+          src="/screens/result-light.jpg"
+          width="600"
+          height="1304"
+          alt="算台結果畫面：台數總計、逐條台數與各家應付金額"
+        />
+      </picture>
+      <picture aria-hidden="true">
+        <source media="(prefers-color-scheme: dark)" srcset="/screens/hand-dark.jpg" />
+        <img src="/screens/hand-light.jpg" width="600" height="1304" alt="" loading="lazy" />
+      </picture>
+      <picture aria-hidden="true">
+        <source media="(prefers-color-scheme: dark)" srcset="/screens/rules-dark.jpg" />
+        <img src="/screens/rules-light.jpg" width="600" height="1304" alt="" loading="lazy" />
+      </picture>
+    </div>
+    <ul class="chips" aria-hidden="true">
+      <li>清一色 <b>8</b> 台</li>
+      <li>大三元 <b>8</b> 台</li>
+      <li>門清自摸 <b>3</b> 台</li>
+      <li>平胡 <b>2</b> 台</li>
+    </ul>
+  </div>
 </section>
 
 <section class="row" id="how">
@@ -59,7 +98,7 @@
   </div>
 </section>
 
-<section class="row flip">
+<section class="row flip" id="rules">
   <div>
     <h2>照你們那桌的規矩算</h2>
     <p>
@@ -79,7 +118,7 @@
   </picture>
 </section>
 
-<section class="price">
+<section class="price" id="plans">
   <h2>計台免費</h2>
   <div class="plans">
     <div>
