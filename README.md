@@ -30,7 +30,15 @@ Take them in the app repo with `scripts/ios-screenshots.sh <dir> light` and agai
 
 ## App Store link
 
-Set `APP_STORE_URL` in `scripts/build.ts` once the app is live. While it is empty the page says it is coming soon.
+Set `APP_STORE_URL` in `scripts/build.ts` once the app is live. While it is empty the page says it is coming soon. At the same time, change the platform line in `public/llms.txt`.
+
+## SEO and GEO
+
+`scripts/build.ts` writes the canonical, Open Graph and Twitter tags for every page, the JSON-LD for the app on the home page, and `sitemap.xml` from its `pages` table. `SITE` there is the one place for the host. `public/robots.txt` allows search and AI crawlers, and `public/llms.txt` is the plain summary for language models. A new page needs no extra step for them, but `llms.txt` should link it.
+
+`public/og.png` (1200x630) is made by `scripts/make-og.py` from the heading font and `public/screens/result-light.jpg`:
+
+    uv run --no-project --with pillow --with fonttools --with brotli python scripts/make-og.py
 
 ## Legal text
 

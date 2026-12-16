@@ -7,6 +7,9 @@ const root = path.join(import.meta.dirname, "..");
 const dist = path.join(root, "dist");
 const files = ["index.html", "privacy/index.html", "support/index.html", "terms/index.html"];
 const read = (file: string) => readFileSync(path.join(dist, file), "utf8");
+const SITE = "https://hule.kairosaitech.com";
+const urlOf = (file: string) => (file === "index.html" ? "/" : `/${path.dirname(file)}/`);
+const ldJson = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g;
 
 test("every local link and asset exists", () => {
   for (const file of files) {
@@ -45,9 +48,9 @@ test("the product name keeps its space", () => {
 });
 
 test("pages load nothing from another origin and run no code", () => {
-  const sameOrigin = /^(\/(?!\/)|#|mailto:)/;
+  const sameOrigin = new RegExp(`^(\\/(?!\\/)|#|mailto:|${SITE}(/|$))`);
   for (const file of files) {
-    const html = read(file);
+    const html = read(file).replace(ldJson, "");
     assert.doesNotMatch(
       html,
       /<(script|iframe|object|embed|form|base)\b|http-equiv|\sstyle=|<style\b|\son\w+=/i,
@@ -94,4 +97,72 @@ test("pages that name the monthly plan also name the yearly plan", () => {
     const html = read(file);
     if (/月費|monthly/i.test(html)) assert.match(html, /年費|按年|yearly/i, file);
   }
+});
+
+test("every page has a canonical URL, social tags and a unique title and description", () => {
+  const titles = new Set<string>();
+  const descriptions = new Set<string>();
+  for (const file of files) {
+    const html = read(file);
+    const url = `${SITE}${urlOf(file)}`;
+    assert.match(html, new RegExp(`<link rel="canonical" href="${url}">`), file);
+    assert.match(html, new RegExp(`<meta property="og:url" content="${url}">`), file);
+    assert.match(html, /<meta name="twitter:card" content="summary_large_image">/, file);
+    titles.add(html.match(/<title>([^<]+)<\/title>/)?.[1] ?? "");
+    descriptions.add(html.match(/<meta name="description" content="([^"]+)">/)?.[1] ?? "");
+    const image = html.match(/<meta property="og:image" content="([^"]+)">/)?.[1] ?? "";
+    assert.ok(image.startsWith(`${SITE}/`), `${file} og:image ${image}`);
+    assert.ok(existsSync(path.join(dist, image.slice(SITE.length))), `${file} missing ${image}`);
+  }
+  assert.equal(titles.size, files.length);
+  assert.equal(descriptions.size, files.length);
+  assert.ok(!titles.has("") && !descriptions.has(""));
+});
+
+test("structured data is valid JSON for the app", () => {
+  const blocks = [...read("index.html").matchAll(ldJson)].map((m) => JSON.parse(m[1]));
+  assert.equal(blocks.length, 1);
+  const types = blocks[0]["@graph"].map((node: { "@type": string }) => node["@type"]);
+  assert.deepEqual(types, ["WebSite", "MobileApplication"]);
+  for (const file of files.slice(1)) assert.doesNotMatch(read(file), ldJson, file);
+});
+
+test("the nav reaches every page and every home section", () => {
+  const targets = ["/#how", "/#rules", "/#plans", "/support/", "/privacy/", "/terms/"];
+  for (const file of files) {
+    const nav = read(file).match(/<nav[^>]*>([\s\S]*?)<\/nav>/)?.[1] ?? "";
+    for (const href of targets)
+      assert.ok(nav.includes(`href="${href}"`), `${file} nav lacks ${href}`);
+    if (file !== "index.html")
+      assert.match(nav, new RegExp(`href="${urlOf(file)}" aria-current="page"`), file);
+  }
+  for (const id of ["how", "rules", "plans"])
+    assert.match(read("index.html"), new RegExp(`id="${id}"`));
+});
+
+test("crawler files list the pages and point at the sitemap", () => {
+  const sitemap = read("sitemap.xml");
+  const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  assert.deepEqual([...locs].sort(), files.map((file) => `${SITE}${urlOf(file)}`).sort());
+  const robots = read("robots.txt");
+  assert.match(robots, new RegExp(`^Sitemap: ${SITE}/sitemap\\.xml$`, "m"));
+  assert.doesNotMatch(robots, /^Disallow: \/\s*$/m);
+  const llms = read("llms.txt");
+  assert.match(llms, /^# 胡了/);
+  for (const [, url] of llms.matchAll(/\((https:\/\/[^)]+)\)/g)) {
+    assert.ok(locs.includes(url), `llms.txt links to ${url}, which is not in the sitemap`);
+  }
+});
+
+test("the home hero animates only when motion is allowed", () => {
+  const css = read("styles.css");
+  const gate = css.indexOf("@media (prefers-reduced-motion: no-preference)");
+  assert.ok(gate > 0);
+  assert.equal(css.slice(0, gate).includes("animation"), false);
+  const html = read("index.html");
+  assert.equal(
+    (html.match(/<div class="phone cycle">[\s\S]*?<\/div>/)?.[0].match(/<img/g) ?? []).length,
+    3,
+  );
+  assert.match(html, /<ul class="chips" aria-hidden="true">/);
 });

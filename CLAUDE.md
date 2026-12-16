@@ -29,6 +29,10 @@ A new page needs an entry in `pages` in `scripts/build.ts` and in `files` in `te
 
 While `APP_STORE_URL` is empty the page says the app is coming soon.
 
+`SITE` in `scripts/build.ts` is the host used for canonical URLs, Open Graph tags, the JSON-LD and `sitemap.xml`. The JSON-LD is written with `\uXXXX` escapes so its text does not need to be in the heading font. `public/robots.txt`, `public/llms.txt` and `public/og.png` are static; `scripts/make-og.py` regenerates the image.
+
+The hero animation is CSS only and lives inside `@media (prefers-reduced-motion: no-preference)`, so without motion the first screenshot shows. Do not add animation outside that block.
+
 ## Changing copy
 
 - The build removes line breaks between Chinese characters, so source lines can wrap freely. A space that must survive such a wrap is written `&#32;`, as in `胡了&#32;完整版`.
@@ -44,7 +48,7 @@ While `APP_STORE_URL` is empty the page says the app is coming soon.
 
 ## Rules the tests enforce
 
-The privacy page makes claims about this site, so pages have no scripts, forms, iframes, embeds, inline styles or `on*` handlers, and load nothing from another origin (plain `<a>` links out are fine). Built pages also must not mention photo features (拍照, 相簿, 辨識) or contain em or en dashes.
+The privacy page makes claims about this site, so pages have no scripts (except the one JSON-LD data block on the home page), forms, iframes, embeds, inline styles or `on*` handlers, and load nothing from another origin (plain `<a>` links out are fine). Built pages also must not mention photo features (拍照, 相簿, 辨識) or contain em or en dashes.
 
 ## Screenshots
 
