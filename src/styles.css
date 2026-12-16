@@ -91,14 +91,9 @@ main,
 
 .top nav {
   display: flex;
+  flex-wrap: wrap;
   width: 100%;
-  overflow-x: auto;
-  scrollbar-width: none;
   font-size: 13px;
-}
-
-.top nav::-webkit-scrollbar {
-  display: none;
 }
 
 .top nav a {
@@ -119,8 +114,8 @@ main,
   border-bottom-color: var(--cinnabar);
 }
 
-[id] {
-  scroll-margin-top: 112px;
+html {
+  scroll-padding-top: 100px;
 }
 
 .brand {
@@ -349,7 +344,6 @@ a.store:active {
 
   .top nav {
     width: auto;
-    overflow: visible;
     font-size: 14px;
   }
 
@@ -379,6 +373,12 @@ a.store:active {
 @media (max-width: 799px) {
   .row.flip .phone {
     order: -1;
+  }
+}
+
+@media (max-width: 420px) {
+  html {
+    scroll-padding-top: 140px;
   }
 }
 
@@ -437,11 +437,11 @@ a.store:active {
     }
 
     4%,
-    30% {
+    38% {
       opacity: 1;
     }
 
-    36%,
+    39%,
     100% {
       opacity: 0;
     }

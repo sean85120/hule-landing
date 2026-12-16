@@ -48,7 +48,7 @@ test("the product name keeps its space", () => {
 });
 
 test("pages load nothing from another origin and run no code", () => {
-  const sameOrigin = new RegExp(`^(\\/(?!\\/)|#|mailto:|${SITE}(/|$))`);
+  const sameOrigin = new RegExp(`^(\\/(?!\\/)|#|mailto:|${SITE.replace(/\./g, "\\.")}(/|$))`);
   for (const file of files) {
     const html = read(file).replace(ldJson, "");
     assert.doesNotMatch(
@@ -124,6 +124,11 @@ test("structured data is valid JSON for the app", () => {
   assert.equal(blocks.length, 1);
   const types = blocks[0]["@graph"].map((node: { "@type": string }) => node["@type"]);
   assert.deepEqual(types, ["WebSite", "MobileApplication"]);
+  const comingSoon = read("index.html").includes("即將上架");
+  const app = JSON.stringify(blocks[0]["@graph"][1]);
+  assert.doesNotMatch(app, /"(offers|aggregateRating|price)"/);
+  assert.equal(app.includes('"installUrl"'), !comingSoon);
+  assert.equal(/尚未在 App Store 上架/.test(read("llms.txt")), comingSoon);
   for (const file of files.slice(1)) assert.doesNotMatch(read(file), ldJson, file);
 });
 
@@ -133,8 +138,8 @@ test("the nav reaches every page and every home section", () => {
     const nav = read(file).match(/<nav[^>]*>([\s\S]*?)<\/nav>/)?.[1] ?? "";
     for (const href of targets)
       assert.ok(nav.includes(`href="${href}"`), `${file} nav lacks ${href}`);
-    if (file !== "index.html")
-      assert.match(nav, new RegExp(`href="${urlOf(file)}" aria-current="page"`), file);
+    const current = [...nav.matchAll(/href="([^"]+)" aria-current="page"/g)].map((m) => m[1]);
+    assert.deepEqual(current, file === "index.html" ? [] : [urlOf(file)], file);
   }
   for (const id of ["how", "rules", "plans"])
     assert.match(read("index.html"), new RegExp(`id="${id}"`));
@@ -158,11 +163,37 @@ test("the home hero animates only when motion is allowed", () => {
   const css = read("styles.css");
   const gate = css.indexOf("@media (prefers-reduced-motion: no-preference)");
   assert.ok(gate > 0);
-  assert.equal(css.slice(0, gate).includes("animation"), false);
+  let depth = 0;
+  let end = css.indexOf("{", gate);
+  for (let i = end; i < css.length; i++) {
+    if (css[i] === "{") depth++;
+    if (css[i] === "}" && --depth === 0) {
+      end = i + 1;
+      break;
+    }
+  }
+  const outside = css.slice(0, gate) + css.slice(end);
+  assert.doesNotMatch(outside, /animation|transition|scroll-behavior/);
   const html = read("index.html");
   assert.equal(
     (html.match(/<div class="phone cycle">[\s\S]*?<\/div>/)?.[0].match(/<img/g) ?? []).length,
     3,
   );
   assert.match(html, /<ul class="chips" aria-hidden="true">/);
+});
+
+test("the sticky header does not hide focus or the first hero image loads first", () => {
+  assert.match(read("styles.css"), /html\s*{\s*scroll-padding-top:/);
+  const cycle = read("index.html").match(/<div class="phone cycle">[\s\S]*?<\/div>/)?.[0] ?? "";
+  const imgs = [...cycle.matchAll(/<img[^>]*>/g)].map((m) => m[0]);
+  assert.doesNotMatch(imgs[0], /loading=/);
+  for (const img of imgs.slice(1)) assert.match(img, /loading="lazy"/);
+});
+
+test("og.png is the 1200 by 630 image the tags promise", () => {
+  const png = readFileSync(path.join(dist, "og.png"));
+  assert.equal(png.subarray(1, 4).toString(), "PNG");
+  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630]);
+  assert.match(read("index.html"), /og:image:width" content="1200"/);
+  assert.match(read("index.html"), /og:image:height" content="630"/);
 });
