@@ -197,3 +197,59 @@ test("og.png is the 1200 by 630 image the tags promise", () => {
   assert.match(read("index.html"), /og:image:width" content="1200"/);
   assert.match(read("index.html"), /og:image:height" content="630"/);
 });
+
+test("the rule table lists all 40 rules once each, grouped by tai", () => {
+  const html = read("index.html");
+  const groups = [...html.matchAll(/<section class="rule-group">([\s\S]*?)<\/section>/g)].map(
+    (m) => m[1],
+  );
+  const tais = groups.map((g) => Number(g.match(/<h3><b>(\d+)<\/b>/)?.[1]));
+  assert.deepEqual(
+    tais,
+    [...tais].sort((a, b) => a - b),
+  );
+  assert.equal(new Set(tais).size, tais.length);
+  const names = groups.flatMap((g) => [...g.matchAll(/<dt>(.*?)<\/dt>/g)].map((m) => m[1]));
+  assert.equal(names.length, 40);
+  assert.equal(new Set(names).size, 40);
+  for (const name of ["清一色", "大三元", "天胡", "平胡", "門清自摸", "莊家"]) {
+    assert.ok(names.includes(name), `rule table lacks ${name}`);
+  }
+});
+
+test("each sample's tai lines add up to its total", () => {
+  const html = read("index.html");
+  const samples = [...html.matchAll(/<article class="sample">([\s\S]*?)<\/article>/g)].map(
+    (m) => m[1],
+  );
+  assert.equal(samples.length, 3);
+  for (const sample of samples) {
+    const lines = [...sample.matchAll(/<li><span>[^<]+<\/span><b>(\d+) 台<\/b><\/li>/g)].map((m) =>
+      Number(m[1]),
+    );
+    const total = Number(sample.match(/class="sum">合計 <b>(\d+) 台<\/b>/)?.[1]);
+    assert.ok(lines.length >= 2);
+    assert.equal(
+      lines.reduce((a, b) => a + b, 0),
+      total,
+    );
+  }
+});
+
+test("every app screenshot has a light and a dark version and alt text", () => {
+  for (const file of files) {
+    const html = read(file);
+    for (const picture of html.matchAll(/<picture[\s\S]*?<\/picture>/g)) {
+      const light = picture[0].match(/<img[^>]*src="\/screens\/([^"]+)-light\.jpg"/)?.[1];
+      if (!light) continue;
+      assert.match(picture[0], new RegExp(`srcset="/screens/${light}-dark\\.jpg"`), light);
+      if (!/aria-hidden="true"/.test(picture[0])) {
+        assert.match(picture[0], /alt="[^"]{6,}"/, `${light} needs alt text`);
+      }
+    }
+  }
+  const home = read("index.html");
+  for (const shot of ["home", "hand", "round", "result", "rules", "settings"]) {
+    assert.match(home, new RegExp(`/screens/${shot}-light\\.jpg`));
+  }
+});

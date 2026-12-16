@@ -24,9 +24,19 @@ The heading font is a subset of Noto Serif TC (OFL, see `public/fonts/OFL.txt`).
 
 ## Screenshots
 
-Take them in the app repo with `scripts/ios-screenshots.sh <dir> light` and again with `dark`, then:
+The home page shows eight captures: home, hand, round, result, rules, settings and two sample results (平胡, 大三元). The app repo's `ScreenshotUITests` takes all but the two sample results. Apply `scripts/ios-sample-shots.patch` there first (`git apply <this repo>/scripts/ios-sample-shots.patch`; it adds `testCaptureSamples` and does not get committed to the app). Then, in the app repo, run `scripts/ios-screenshots.sh <dir> light` and again with `dark`, and here:
 
     scripts/import-screenshots.sh <light dir> <dark dir>
+
+The 清一色 sample reuses the result screen, so `og.png` should be rebuilt too (`scripts/make-og.py`).
+
+## Rule table
+
+The 40-rule table on the home page copies `TaiRule.all` in the app's `Scorer.swift`, grouped by tai. After a rule or its default tai changes in the app:
+
+    python3 scripts/rules-from-app.py <Scorer.swift> --check src/pages/index.html
+
+Without `--check` it prints the grouped markup to paste into `index.html`. The sample tai lines are the app's own results for the three sample hands, so retake them (see Screenshots) and update the lines when scoring changes.
 
 ## App Store link
 

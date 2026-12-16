@@ -52,4 +52,8 @@ The privacy page makes claims about this site, so pages have no scripts (except 
 
 ## Screenshots
 
-Take them in the app repo with `scripts/ios-screenshots.sh <dir> light` and again with `dark`, then run `scripts/import-screenshots.sh <light dir> <dark dir>` here (uses macOS `sips`). Each screen has a light and a dark JPEG, chosen by `prefers-color-scheme`.
+Take them in the app repo with `scripts/ios-screenshots.sh <dir> light` and again with `dark`, then run `scripts/import-screenshots.sh <light dir> <dark dir>` here (uses macOS `sips`). Each screen has a light and a dark JPEG, chosen by `prefers-color-scheme`. The two sample result screens come from `scripts/ios-sample-shots.patch` (see README), and `og.png` must be rebuilt when `result-light.jpg` changes.
+
+## Rules and samples on the home page
+
+The rule table copies `TaiRule.all` in the app's `Scorer.swift`; keep it in step with `python3 scripts/rules-from-app.py <Scorer.swift> --check src/pages/index.html`. The sample hands and their tai lines come from the app's `Session.load` and its results.
