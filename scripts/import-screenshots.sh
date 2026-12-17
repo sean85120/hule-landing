@@ -4,7 +4,7 @@ light="${1:?usage: import-screenshots.sh <light-dir> <dark-dir>}"
 dark="${2:?usage: import-screenshots.sh <light-dir> <dark-dir>}"
 out="$(cd "$(dirname "$0")/.." && pwd)/public/screens"
 mkdir -p "$out"
-for pair in result:05-result hand:03-hand rules:06-rules; do
+for pair in home:01-home hand:03-hand round:04-round result:05-result rules:06-rules settings:07-settings sample-ping:s-ping-result sample-dragons:s-dragons-result; do
     name="${pair%%:*}"
     shot="${pair#*:}.png"
     sips --resampleWidth 600 -s format jpeg -s formatOptions 82 "$light/$shot" --out "$out/$name-light.jpg" >/dev/null

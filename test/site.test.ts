@@ -197,3 +197,88 @@ test("og.png is the 1200 by 630 image the tags promise", () => {
   assert.match(read("index.html"), /og:image:width" content="1200"/);
   assert.match(read("index.html"), /og:image:height" content="630"/);
 });
+
+test("the rule table lists all 40 rules once each, grouped by tai", () => {
+  const html = read("index.html");
+  const groups = [...html.matchAll(/<section class="rule-group">([\s\S]*?)<\/section>/g)].map(
+    (m) => m[1],
+  );
+  const tais = groups.map((g) => Number(g.match(/<h3><b>(\d+)<\/b>/)?.[1]));
+  assert.deepEqual(
+    tais,
+    [...tais].sort((a, b) => a - b),
+  );
+  assert.equal(new Set(tais).size, tais.length);
+  const names = groups.flatMap((g) => [...g.matchAll(/<dt>(.*?)<\/dt>/g)].map((m) => m[1]));
+  assert.equal(names.length, 40);
+  assert.equal(new Set(names).size, 40);
+  const byTai: Record<number, string[]> = {
+    1: "莊家 圈風 門風 風牌 正花 花槓 花牌 三元牌 門清 自摸 槓上開花 海底撈月 河底撈魚 搶槓 獨聽 全求人 明槓".split(
+      " ",
+    ),
+    2: "連莊 槓上自摸 暗槓 平胡 無字無花 三暗刻".split(" "),
+    3: ["門清自摸"],
+    4: "碰碰胡 混一色 小三元".split(" "),
+    5: ["四暗刻"],
+    8: "五暗刻 清一色 字一色 大三元 小四喜 七搶一 八仙過海 天聽 地聽".split(" "),
+    16: ["大四喜", "地胡"],
+    24: ["天胡"],
+  };
+  const found: Record<number, string[]> = {};
+  groups.forEach((g, i) => {
+    found[tais[i]] = [...g.matchAll(/<dt>(.*?)<\/dt>/g)].map((m) => m[1]);
+  });
+  for (const tai of Object.keys(byTai)) {
+    assert.deepEqual(
+      [...(found[Number(tai)] ?? [])].sort(),
+      [...byTai[Number(tai)]].sort(),
+      `${tai} 台`,
+    );
+  }
+});
+
+test("tai numbers stay readable in dark mode", () => {
+  const css = read("styles.css");
+  assert.match(css, /prefers-color-scheme: dark\)\s*{\s*:root\s*{[^}]*--num:\s*#[0-9a-f]{6}/);
+  for (const selector of [".lines b", ".rule-group h3 b"]) {
+    const rule = css.match(new RegExp(`${selector.replace(".", "\\.")}[^{]*{([^}]*)}`))?.[1] ?? "";
+    assert.match(rule, /color:\s*var\(--num\)/, selector);
+  }
+});
+
+test("each sample's tai lines add up to its total", () => {
+  const html = read("index.html");
+  const samples = [...html.matchAll(/<article class="sample">([\s\S]*?)<\/article>/g)].map(
+    (m) => m[1],
+  );
+  assert.equal(samples.length, 3);
+  for (const sample of samples) {
+    const lines = [...sample.matchAll(/<li><span>[^<]+<\/span><b>(\d+) 台<\/b><\/li>/g)].map((m) =>
+      Number(m[1]),
+    );
+    const total = Number(sample.match(/class="sum">合計 <b>(\d+) 台<\/b>/)?.[1]);
+    assert.ok(lines.length >= 2);
+    assert.equal(
+      lines.reduce((a, b) => a + b, 0),
+      total,
+    );
+  }
+});
+
+test("every app screenshot has a light and a dark version and alt text", () => {
+  for (const file of files) {
+    const html = read(file);
+    for (const picture of html.matchAll(/<picture[\s\S]*?<\/picture>/g)) {
+      const light = picture[0].match(/<img[^>]*src="\/screens\/([^"]+)-light\.jpg"/)?.[1];
+      if (!light) continue;
+      assert.match(picture[0], new RegExp(`srcset="/screens/${light}-dark\\.jpg"`), light);
+      if (!/aria-hidden="true"/.test(picture[0])) {
+        assert.match(picture[0], /alt="[^"]{6,}"/, `${light} needs alt text`);
+      }
+    }
+  }
+  const home = read("index.html");
+  for (const shot of ["home", "hand", "round", "result", "rules", "settings"]) {
+    assert.match(home, new RegExp(`/screens/${shot}-light\\.jpg`));
+  }
+});

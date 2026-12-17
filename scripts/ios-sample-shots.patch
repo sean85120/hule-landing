@@ -1,0 +1,28 @@
+--- a/TaiwanMahjong/TaiwanMahjongUITests/ScreenshotUITests.swift
++++ b/TaiwanMahjong/TaiwanMahjongUITests/ScreenshotUITests.swift
+@@ -53,6 +53,25 @@
+         try capture("13-paywall")
+     }
+ 
++    func testCaptureSamples() throws {
++        var dump = ""
++        for (kind, title) in [("ping", "平胡"), ("flush", "清一色"), ("dragons", "大三元")] {
++            app.terminate()
++            app.launch()
++            XCTAssertTrue(app.buttons[title].waitForExistence(timeout: 10))
++            app.buttons[title].tap()
++            try capture("s-\(kind)-hand")
++            app.buttons["下一步，填這局"].tap()
++            XCTAssertTrue(app.buttons["算出台數"].waitForExistence(timeout: 5))
++            try capture("s-\(kind)-round")
++            app.buttons["算出台數"].tap()
++            XCTAssertTrue(app.buttons["看台數表"].waitForExistence(timeout: 5))
++            try capture("s-\(kind)-result")
++            dump += "== \(kind)\n" + app.staticTexts.allElementsBoundByIndex.map(\.label).joined(separator: "\n") + "\n"
++        }
++        try dump.write(toFile: directory + "/samples.txt", atomically: true, encoding: .utf8)
++    }
++
+     private func requireDirectory(_ value: String?) throws -> String {
+         guard let value else { throw XCTSkip("set TEST_RUNNER_SCREENSHOT_DIR to capture screens") }
+         return value
