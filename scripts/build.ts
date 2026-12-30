@@ -4,6 +4,9 @@ import path from "node:path";
 const APP_STORE_URL = "";
 const SITE = "https://hule.kairosaitech.com";
 const NAME = "胡了";
+const COMPANY = "Kairos AI Tech";
+const EMAIL = "support@kairosaitech.com";
+const YEAR = new Date().getFullYear();
 
 const root = path.join(import.meta.dirname, "..");
 const out = path.join(root, "dist");
@@ -13,7 +16,16 @@ const store = APP_STORE_URL
   ? `<a class="store" href="${APP_STORE_URL}">在 App Store 下載</a>`
   : `<span class="store">即將上架 App Store</span>`;
 
-const pages = [
+type Page = {
+  source: string;
+  target: string;
+  title: string;
+  description: string;
+  heading: string;
+  hidden?: boolean;
+};
+
+const pages: Page[] = [
   {
     source: "index",
     target: "index.html",
@@ -43,53 +55,97 @@ const pages = [
     description: "胡了的使用方式、常見問題與聯絡信箱。",
     heading: "支援",
   },
+  {
+    source: "404",
+    target: "404.html",
+    title: "找不到頁面｜胡了",
+    description: "找不到這一頁。",
+    heading: "找不到這一頁",
+    hidden: true,
+  },
 ];
 
 const cjk = "[\\u3000-\\u303f\\u4e00-\\u9fff\\uff00-\\uffef「」『』]";
 const joinCjkLines = (html: string) =>
   html.replace(new RegExp(`(?<=${cjk})[ \\t]*\\n\\s*(?=${cjk})`, "g"), "");
 
-const pathOf = (page: (typeof pages)[number]) =>
+const pathOf = (page: Page) =>
   page.target === "index.html" ? "/" : `/${path.dirname(page.target)}/`;
 
 const ascii = (json: string) =>
   json.replace(/[^ -~]/g, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, "0")}`);
 
-const structuredData = ascii(
-  JSON.stringify({
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebSite",
-        "@id": `${SITE}/#website`,
-        name: NAME,
-        url: `${SITE}/`,
-        inLanguage: "zh-Hant-TW",
-      },
-      {
-        "@type": "MobileApplication",
-        "@id": `${SITE}/#app`,
-        name: NAME,
-        alternateName: "Hu Le",
-        url: `${SITE}/`,
-        image: `${SITE}/og.png`,
-        description: "台灣十六張麻將計台 App。點牌、填這一局，台數和各家該付多少馬上列出來。",
-        applicationCategory: "UtilitiesApplication",
-        operatingSystem: "iOS",
-        inLanguage: "zh-Hant-TW",
-        isPartOf: { "@id": `${SITE}/#website` },
-        featureList: [
-          "台灣十六張麻將計台",
-          "逐條列出台數名目與台數",
-          "各家應付金額",
-          "自訂台數規則（完整版）",
-          "牌局紀錄（完整版）",
-        ],
-        ...(APP_STORE_URL ? { installUrl: APP_STORE_URL } : {}),
-      },
-    ],
-  }),
-);
+const entities = (text: string) =>
+  text.replace(/&#32;/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
+
+const plain = (html: string) =>
+  entities(html.replace(/<[^>]+>/g, ""))
+    .replace(/\s+/g, " ")
+    .trim();
+
+const faqOf = (html: string) => {
+  const section = html.match(/<section class="faq"[\s\S]*?<\/section>/)?.[0] ?? "";
+  return [...section.matchAll(/<dt>([\s\S]*?)<\/dt>\s*<dd>([\s\S]*?)<\/dd>/g)].map(([, q, a]) => ({
+    "@type": "Question",
+    name: plain(q),
+    acceptedAnswer: { "@type": "Answer", text: plain(a) },
+  }));
+};
+
+const structuredData = (faq: ReturnType<typeof faqOf>) =>
+  ascii(
+    JSON.stringify({
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": `${SITE}/#website`,
+          name: NAME,
+          url: `${SITE}/`,
+          inLanguage: "zh-Hant-TW",
+          publisher: { "@id": `${SITE}/#org` },
+        },
+        {
+          "@type": "Organization",
+          "@id": `${SITE}/#org`,
+          name: COMPANY,
+          logo: `${SITE}/icon-512.png`,
+          email: EMAIL,
+          contactPoint: {
+            "@type": "ContactPoint",
+            contactType: "customer support",
+            email: EMAIL,
+            availableLanguage: ["zh-Hant", "en"],
+          },
+        },
+        {
+          "@type": "MobileApplication",
+          "@id": `${SITE}/#app`,
+          name: NAME,
+          alternateName: "Hu Le",
+          url: `${SITE}/`,
+          image: `${SITE}/og.png`,
+          description: "台灣十六張麻將計台 App。點牌、填這一局，台數和各家該付多少馬上列出來。",
+          applicationCategory: "UtilitiesApplication",
+          operatingSystem: "iOS",
+          inLanguage: "zh-Hant-TW",
+          isPartOf: { "@id": `${SITE}/#website` },
+          author: { "@id": `${SITE}/#org` },
+          publisher: { "@id": `${SITE}/#org` },
+          offers: { "@type": "Offer", price: "0", priceCurrency: "TWD" },
+          featureList: [
+            "台灣十六張麻將計台",
+            "逐條列出台數名目與台數",
+            "各家應付金額",
+            "自訂台數規則（完整版）",
+            "牌局紀錄（完整版）",
+          ],
+          ...(APP_STORE_URL ? { installUrl: APP_STORE_URL } : {}),
+        },
+        { "@type": "FAQPage", "@id": `${SITE}/#faq`, inLanguage: "zh-Hant-TW", mainEntity: faq },
+      ],
+    }),
+  );
 
 const tabs = [
   { href: "/#how", label: "怎麼算", home: true },
@@ -100,8 +156,11 @@ const tabs = [
   { href: "/terms/", label: "使用條款" },
 ];
 
-const layout = (page: (typeof pages)[number]) => {
-  const content = joinCjkLines(read(`src/pages/${page.source}.html`)).replace("{{STORE}}", store);
+const pageContent = (page: Page) =>
+  joinCjkLines(read(`src/pages/${page.source}.html`)).replace("{{STORE}}", store);
+
+const layout = (page: Page) => {
+  const content = pageContent(page);
   const main = page.heading
     ? `<main class="doc">\n<h1>${page.heading}</h1>\n${content}</main>`
     : `<main>\n${content}</main>`;
@@ -114,7 +173,7 @@ const layout = (page: (typeof pages)[number]) => {
     .join("\n");
   const ld =
     page.source === "index"
-      ? `\n<script type="application/ld+json">${structuredData}</script>`
+      ? `\n<script type="application/ld+json">${structuredData(faqOf(content))}</script>`
       : "";
   return `<!doctype html>
 <html lang="zh-Hant-TW">
@@ -123,24 +182,28 @@ const layout = (page: (typeof pages)[number]) => {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${page.title}</title>
 <meta name="description" content="${page.description}">
-<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="robots" content="${page.hidden ? "noindex" : "index, follow, max-image-preview:large"}">
 <meta name="theme-color" content="#dce8dc" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#123a2b" media="(prefers-color-scheme: dark)">
-<link rel="canonical" href="${url}">
+${
+  page.hidden
+    ? ""
+    : `<link rel="canonical" href="${url}">
 <link rel="alternate" hreflang="zh-Hant-TW" href="${url}">
 <link rel="alternate" hreflang="x-default" href="${url}">
-<meta property="og:site_name" content="${NAME}">
+`
+}<meta property="og:site_name" content="${NAME}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:title" content="${page.title}">
 <meta property="og:description" content="${page.description}">
-<meta property="og:url" content="${url}">
-<meta property="og:image" content="${SITE}/og.png">
+${page.hidden ? "" : `<meta property="og:url" content="${url}">\n`}<meta property="og:image" content="${SITE}/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="胡了 App 的算台結果畫面">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/styles.css">${ld}
 </head>
 <body>
@@ -152,16 +215,57 @@ ${nav}
 </header>
 ${main}
 <footer class="foot">
-<p>聯絡信箱：<a href="mailto:support@kairosaitech.com">support@kairosaitech.com</a></p>
+<p class="foot-brand">${NAME}｜台灣十六張麻將計台 App</p>
+<p>聯絡信箱：<a href="mailto:${EMAIL}">${EMAIL}</a></p>
+<nav aria-label="頁尾">
+<a href="/#plans">方案與價格</a>
+<a href="/#faq">常見問題</a>
+<a href="/support/">支援</a>
+<a href="/privacy/">隱私權政策</a>
+<a href="/terms/">使用條款</a>
+</nav>
+<p class="copy">© ${YEAR} ${COMPANY}. All rights reserved.</p>
+<p class="copy">Apple、App Store 與 iPhone 為 Apple Inc. 的商標。</p>
 </footer>
 </body>
 </html>
 `;
 };
 
+const listed = pages.filter((page) => !page.hidden);
+
+const toText = (html: string) => {
+  const lines = entities(
+    html
+      .replace(/<script[\s\S]*?<\/script>/g, "")
+      .replace(/<(\w+)[^>]*aria-hidden="true"[^>]*>[\s\S]*?<\/\1>/g, "")
+      .replace(/<h[1-3][^>]*>([\s\S]*?)<\/h[1-3]>/g, "\n### $1\n")
+      .replace(/<li[^>]*>/g, "\n- ")
+      .replace(/<(dt|dd)[^>]*>/g, "\n")
+      .replace(/<span class="store">/g, "\n")
+      .replace(/<\/span>/g, " ")
+      .replace(/<(br|\/p|\/div|\/section|\/figure)[^>]*>/g, "\n")
+      .replace(/<[^>]+>/g, ""),
+  )
+    .split("\n")
+    .map((line) => line.replace(/\s+/g, " ").trim())
+    .filter(Boolean);
+  return lines
+    .flatMap((line) => (line.startsWith("### ") ? ["", line] : [line]))
+    .join("\n")
+    .trim();
+};
+
+const llmsFull = `${read("public/llms.txt").split("\n## 頁面")[0].trim()}
+
+${listed
+  .map((page) => `## ${page.title}\n\n${SITE}${pathOf(page)}\n\n${toText(pageContent(page))}`)
+  .join("\n\n")}
+`;
+
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${pages.map((page) => `<url><loc>${SITE}${pathOf(page)}</loc></url>`).join("\n")}
+${listed.map((page) => `<url><loc>${SITE}${pathOf(page)}</loc></url>`).join("\n")}
 </urlset>
 `;
 
@@ -174,3 +278,4 @@ for (const page of pages) {
   writeFileSync(file, layout(page));
 }
 writeFileSync(path.join(out, "sitemap.xml"), sitemap);
+writeFileSync(path.join(out, "llms-full.txt"), llmsFull);

@@ -27,7 +27,9 @@ test("every local link and asset exists", () => {
 test("the heading font covers every character on the site", () => {
   const covered = new Set(readFileSync(path.join(root, "public/fonts/chars.txt"), "utf8"));
   const missing = new Set(
-    files.flatMap((file) => [...read(file).replace(/\s/g, "")]).filter((c) => !covered.has(c)),
+    [...files, "404.html"]
+      .flatMap((file) => [...read(file).replace(/\s/g, "")])
+      .filter((c) => !covered.has(c)),
   );
   assert.deepEqual([...missing], []);
 });
@@ -119,17 +121,103 @@ test("every page has a canonical URL, social tags and a unique title and descrip
   assert.ok(!titles.has("") && !descriptions.has(""));
 });
 
-test("structured data is valid JSON for the app", () => {
+test("structured data is valid JSON for the app, the company and the FAQ", () => {
   const blocks = [...read("index.html").matchAll(ldJson)].map((m) => JSON.parse(m[1]));
   assert.equal(blocks.length, 1);
-  const types = blocks[0]["@graph"].map((node: { "@type": string }) => node["@type"]);
-  assert.deepEqual(types, ["WebSite", "MobileApplication"]);
+  const graph = blocks[0]["@graph"];
+  const types = graph.map((node: { "@type": string }) => node["@type"]);
+  assert.deepEqual(types, ["WebSite", "Organization", "MobileApplication", "FAQPage"]);
   const comingSoon = read("index.html").includes("即將上架");
-  const app = JSON.stringify(blocks[0]["@graph"][1]);
-  assert.doesNotMatch(app, /"(offers|aggregateRating|price)"/);
-  assert.equal(app.includes('"installUrl"'), !comingSoon);
+  const app = graph[2];
+  assert.deepEqual(app.offers, { "@type": "Offer", price: "0", priceCurrency: "TWD" });
+  assert.doesNotMatch(JSON.stringify(app), /aggregateRating/);
+  assert.equal("installUrl" in app, !comingSoon);
+  assert.equal(graph[1].email, "support@kairosaitech.com");
   assert.equal(/尚未在 App Store 上架/.test(read("llms.txt")), comingSoon);
   for (const file of files.slice(1)) assert.doesNotMatch(read(file), ldJson, file);
+
+  const html = read("index.html");
+  const section = html.match(/<section class="faq"[\s\S]*?<\/section>/)?.[0] ?? "";
+  const text = (s: string) =>
+    s
+      .replace(/<[^>]+>/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+  const visible = [...section.matchAll(/<dt>([\s\S]*?)<\/dt>\s*<dd>([\s\S]*?)<\/dd>/g)].map(
+    ([, q, a]) => [text(q), text(a)],
+  );
+  const faq = graph[3].mainEntity.map((q: { name: string; acceptedAnswer: { text: string } }) => [
+    q.name,
+    q.acceptedAnswer.text,
+  ]);
+  assert.ok(visible.length >= 8);
+  assert.deepEqual(faq, visible);
+});
+
+test("the plans section shows every price, and the FAQ, JSON-LD and llms files agree", () => {
+  const html = read("index.html");
+  const plans = html.match(/<section class="price" id="plans">[\s\S]*?<\/section>/)?.[0] ?? "";
+  const cards = [...plans.matchAll(/<h3>([^<]+)<\/h3>\s*<p class="amount">([\s\S]*?)<\/p>/g)].map(
+    ([, name, amount]) => [
+      name,
+      amount
+        .replace(/<[^>]+>/g, "")
+        .replace(/\s+/g, " ")
+        .trim(),
+    ],
+  );
+  assert.deepEqual(cards, [
+    ["免費", "NT$0"],
+    ["月費", "NT$30 ／月"],
+    ["年費", "NT$300 ／年"],
+    ["買斷", "NT$450"],
+  ]);
+  assert.match(plans, /3 天免費試用/);
+  assert.match(plans, /自動續訂/);
+  assert.match(plans, /到期前至少 24\s*小時取消/);
+  assert.match(plans, /買斷不是訂閱/);
+  assert.match(plans, /href="\/terms\/"/);
+  for (const price of ["NT$30", "NT$300", "NT$450"]) {
+    for (const file of ["index.html", "llms.txt", "llms-full.txt"])
+      assert.ok(read(file).includes(price), `${file} lacks ${price}`);
+  }
+});
+
+test("every page has a footer with the contact email, links and a copyright line", () => {
+  for (const file of files) {
+    const footer = read(file).match(/<footer[\s\S]*?<\/footer>/)?.[0] ?? "";
+    assert.match(footer, /href="mailto:support@kairosaitech\.com"/, file);
+    assert.match(footer, /© \d{4} Kairos AI Tech\. All rights reserved\./, file);
+    for (const href of ["/#plans", "/#faq", "/support/", "/privacy/", "/terms/"])
+      assert.ok(footer.includes(`href="${href}"`), `${file} footer lacks ${href}`);
+  }
+  assert.match(read("index.html"), /id="faq"/);
+});
+
+test("the 404 page is not indexed, not in the sitemap, and the others link the touch icon", () => {
+  const html = read("404.html");
+  assert.match(html, /<meta name="robots" content="noindex">/);
+  assert.doesNotMatch(html, /rel="canonical"|og:url/);
+  assert.doesNotMatch(read("sitemap.xml"), /404/);
+  for (const file of files)
+    assert.match(read(file), /<link rel="apple-touch-icon" href="\/apple-touch-icon\.png">/, file);
+  for (const [icon, size] of [
+    ["apple-touch-icon.png", 180],
+    ["icon-512.png", 512],
+  ] as const) {
+    const png = readFileSync(path.join(dist, icon));
+    assert.equal(png.readUInt32BE(16), size, icon);
+    assert.equal(png.readUInt32BE(20), size, icon);
+  }
+});
+
+test("llms-full.txt carries every page as plain text", () => {
+  const full = read("llms-full.txt");
+  assert.match(full, /^# 胡了/);
+  assert.doesNotMatch(full, /<[a-z/]|&#|\{\{/i);
+  for (const word of ["清一色", "大三元", "常見問題", "使用條款", "隱私權政策", "NT$450"])
+    assert.ok(full.includes(word), `llms-full.txt lacks ${word}`);
+  for (const file of files) assert.ok(full.includes(`${SITE}${urlOf(file)}`), file);
 });
 
 test("the nav reaches every page and every home section", () => {
@@ -155,8 +243,10 @@ test("crawler files list the pages and point at the sitemap", () => {
   const llms = read("llms.txt");
   assert.match(llms, /^# 胡了/);
   for (const [, url] of llms.matchAll(/\((https:\/\/[^)]+)\)/g)) {
+    if (url === `${SITE}/llms-full.txt`) continue;
     assert.ok(locs.includes(url), `llms.txt links to ${url}, which is not in the sitemap`);
   }
+  assert.ok(llms.includes(`${SITE}/llms-full.txt`));
 });
 
 test("the home hero animates only when motion is allowed", () => {

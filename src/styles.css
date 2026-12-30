@@ -137,6 +137,26 @@ html {
   font-size: 14px;
 }
 
+.foot p {
+  margin: 0 0 8px;
+}
+
+.foot .foot-brand {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.foot nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin-block: 12px;
+}
+
+.foot .copy {
+  font-size: 13px;
+}
+
 .hero,
 .row {
   display: grid;
@@ -304,6 +324,71 @@ a.store:active {
 .plans {
   display: grid;
   gap: 16px;
+  margin-top: 32px;
+}
+
+.price .intro {
+  max-width: 38em;
+  color: var(--muted);
+}
+
+.plan .amount {
+  margin: 0 0 12px;
+  color: var(--text);
+  font-size: 15px;
+}
+
+.plan .amount b {
+  font-size: 2rem;
+  line-height: 1.2;
+  color: var(--num);
+}
+
+.plan li {
+  text-wrap: pretty;
+}
+
+.plan ul {
+  margin: 0;
+  padding-left: 1.2em;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.price .fine {
+  max-width: 46em;
+  margin: 24px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.faq {
+  padding-block: 64px;
+  border-top: 1px solid var(--line);
+}
+
+.faq h2 {
+  font-size: clamp(1.5rem, 4vw, 2.1rem);
+}
+
+.faq dl {
+  max-width: 46em;
+  margin: 24px 0 0;
+}
+
+.faq dl > div {
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+
+.faq dt {
+  font-family: var(--serif);
+  font-weight: 700;
+}
+
+.faq dd {
+  margin: 4px 0 0;
+  color: var(--muted);
 }
 
 .plans > div {
@@ -508,7 +593,7 @@ a.store:active {
   }
 
   .plans {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(4, 1fr);
   }
 
   .sample {
