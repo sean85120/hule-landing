@@ -10,6 +10,7 @@ const read = (file: string) => readFileSync(path.join(dist, file), "utf8");
 const SITE = "https://hule.kairosaitech.com";
 const urlOf = (file: string) => (file === "index.html" ? "/" : `/${path.dirname(file)}/`);
 const ldJson = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g;
+const ldText = (html: string) => [...html.matchAll(ldJson)].map((m) => m[1]).join("");
 
 test("every local link and asset exists", () => {
   for (const file of files) {
@@ -129,7 +130,7 @@ test("structured data is valid JSON for the app, the company and the FAQ", () =>
   assert.deepEqual(types, ["WebSite", "Organization", "MobileApplication", "FAQPage"]);
   const comingSoon = read("index.html").includes("即將上架");
   const app = graph[2];
-  assert.deepEqual(app.offers, { "@type": "Offer", price: "0", priceCurrency: "TWD" });
+  assert.equal("offers" in app, !comingSoon);
   assert.doesNotMatch(JSON.stringify(app), /aggregateRating/);
   assert.equal("installUrl" in app, !comingSoon);
   assert.equal(graph[1].email, "support@kairosaitech.com");
@@ -150,7 +151,9 @@ test("structured data is valid JSON for the app, the company and the FAQ", () =>
     q.name,
     q.acceptedAnswer.text,
   ]);
+  assert.equal(visible.length, (section.match(/<dt\b/g) ?? []).length);
   assert.ok(visible.length >= 8);
+  assert.doesNotMatch(ldText(html), /</);
   assert.deepEqual(faq, visible);
 });
 

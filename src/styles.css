@@ -593,7 +593,7 @@ a.store:active {
   }
 
   .plans {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: 1fr 1fr;
   }
 
   .sample {
@@ -612,6 +612,12 @@ a.store:active {
   .rule-groups {
     grid-template-columns: 1fr 1fr;
     align-items: start;
+  }
+}
+
+@media (min-width: 1000px) {
+  .plans {
+    grid-template-columns: repeat(4, 1fr);
   }
 }
 

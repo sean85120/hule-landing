@@ -73,7 +73,7 @@ const pathOf = (page: Page) =>
   page.target === "index.html" ? "/" : `/${path.dirname(page.target)}/`;
 
 const ascii = (json: string) =>
-  json.replace(/[^ -~]/g, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, "0")}`);
+  json.replace(/[^ -~]|</g, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, "0")}`);
 
 const entities = (text: string) =>
   text.replace(/&#32;/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
@@ -132,7 +132,6 @@ const structuredData = (faq: ReturnType<typeof faqOf>) =>
           isPartOf: { "@id": `${SITE}/#website` },
           author: { "@id": `${SITE}/#org` },
           publisher: { "@id": `${SITE}/#org` },
-          offers: { "@type": "Offer", price: "0", priceCurrency: "TWD" },
           featureList: [
             "台灣十六張麻將計台",
             "逐條列出台數名目與台數",
@@ -140,7 +139,12 @@ const structuredData = (faq: ReturnType<typeof faqOf>) =>
             "自訂台數規則（完整版）",
             "牌局紀錄（完整版）",
           ],
-          ...(APP_STORE_URL ? { installUrl: APP_STORE_URL } : {}),
+          ...(APP_STORE_URL
+            ? {
+                installUrl: APP_STORE_URL,
+                offers: { "@type": "Offer", price: "0", priceCurrency: "TWD" },
+              }
+            : {}),
         },
         { "@type": "FAQPage", "@id": `${SITE}/#faq`, inLanguage: "zh-Hant-TW", mainEntity: faq },
       ],
