@@ -44,7 +44,11 @@ Set `APP_STORE_URL` in `scripts/build.ts` once the app is live. While it is empt
 
 ## SEO and GEO
 
-`scripts/build.ts` writes the canonical, Open Graph and Twitter tags for every page, the JSON-LD for the app on the home page, and `sitemap.xml` from its `pages` table. `SITE` there is the one place for the host. `public/robots.txt` allows search and AI crawlers, and `public/llms.txt` is the plain summary for language models. A new page needs no extra step for them, but `llms.txt` should link it.
+`scripts/build.ts` writes the canonical, Open Graph and Twitter tags for every page, the JSON-LD for the app on the home page, and `sitemap.xml` from its `pages` table. `SITE` there is the one place for the host. `public/robots.txt` allows search and AI crawlers, and `public/llms.txt` is the plain summary for language models, and `llms-full.txt` is generated from the page text at build time. The FAQ section of the home page (`id="faq"`) is also written into the JSON-LD as a `FAQPage`, so the visible answers and the structured ones cannot drift. `404.html` is built as a `noindex` page and left out of the sitemap. A new page needs no extra step for them, but `llms.txt` should link it.
+
+`public/apple-touch-icon.png` and `public/icon-512.png` come from the app icon: `scripts/make-icons.sh <AppIcon.png>` (macOS `sips`).
+
+Prices (NT$30 a month, NT$300 a year, NT$450 buyout, 3-day trial) are copied from the app repo's `docs/app-store/metadata.zh-Hant.md`. A price change has to reach the plans cards, the FAQ, `public/llms.txt` and the terms wording; the tests check the first three.
 
 `public/og.png` (1200x630) is made by `scripts/make-og.py` from the heading font and `public/screens/result-light.jpg`:
 
