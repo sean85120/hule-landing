@@ -178,7 +178,7 @@ const structuredDataEn = (faq: ReturnType<typeof faqOf>) =>
             "Scoring app for Taiwanese 16-tile mahjong on iPhone. Tap in the hand and it lists every tai and what each player pays.",
           applicationCategory: "UtilitiesApplication",
           operatingSystem: "iOS",
-          inLanguage: "en",
+          inLanguage: "zh-Hant-TW",
           isPartOf: { "@id": `${SITE}/#website` },
           author: { "@id": `${SITE}/#org` },
           publisher: { "@id": `${SITE}/#org` },
@@ -313,7 +313,7 @@ ${page.hidden ? "" : `<meta property="og:url" content="${url}">\n`}<meta propert
 </head>
 <body>
 <header class="top">
-<a class="brand" href="/">${NAME}</a>
+<a class="brand" href="${en ? "/en/" : "/"}"${en ? ' lang="zh-Hant-TW"' : ""}>${NAME}</a>
 <nav aria-label="${en ? "Main" : "主要"}">
 ${nav}
 </nav>
