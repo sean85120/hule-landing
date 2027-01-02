@@ -48,7 +48,7 @@ Set `APP_STORE_URL` in `scripts/build.ts` once the app is live. While it is empt
 
 `public/apple-touch-icon.png` and `public/icon-512.png` come from the app icon: `scripts/make-icons.sh <AppIcon.png>` (macOS `sips`).
 
-Prices (NT$30 a month, NT$300 a year, NT$450 buyout, 3-day trial) are copied from the app repo's `docs/app-store/metadata.zh-Hant.md`. A price change has to reach the plans cards, the FAQ, `public/llms.txt` and the terms wording; the tests check the first three.
+The English home page at `/en/` is a separate page (`src/pages/en.html`), not a translation layer: the zh home page and it link to each other with hreflang. Prices (NT$30 a month, NT$300 a year, NT$450 buyout, 3-day trial; US$0.99, US$9.99 and US$14.99 on the English page, confirmed by the owner as the US storefront prices) are copied from the app repo's `docs/app-store/metadata.zh-Hant.md`. A price change has to reach the plan cards and FAQ on both home pages, `public/llms.txt` and the terms wording; the tests check all but the terms wording.
 
 `public/og.png` (1200x630) is made by `scripts/make-og.py` from the heading font and `public/screens/result-light.jpg`:
 

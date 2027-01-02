@@ -12,9 +12,10 @@ const root = path.join(import.meta.dirname, "..");
 const out = path.join(root, "dist");
 const read = (file: string) => readFileSync(path.join(root, file), "utf8");
 
-const store = APP_STORE_URL
-  ? `<a class="store" href="${APP_STORE_URL}">在 App Store 下載</a>`
-  : `<span class="store">即將上架 App Store</span>`;
+const storeFor = (en: boolean) =>
+  APP_STORE_URL
+    ? `<a class="store" href="${APP_STORE_URL}">${en ? "Download on the App Store" : "在 App Store 下載"}</a>`
+    : `<span class="store">${en ? "Coming soon to the App Store" : "即將上架 App Store"}</span>`;
 
 type Page = {
   source: string;
@@ -23,6 +24,7 @@ type Page = {
   description: string;
   heading: string;
   hidden?: boolean;
+  lang?: "en";
 };
 
 const pages: Page[] = [
@@ -54,6 +56,15 @@ const pages: Page[] = [
     title: "支援｜胡了",
     description: "胡了的使用方式、常見問題與聯絡信箱。",
     heading: "支援",
+  },
+  {
+    source: "en",
+    target: "en/index.html",
+    title: "Hu Le | Taiwan 16-tile mahjong scorer for iPhone",
+    description:
+      "Hu Le scores Taiwanese 16-tile mahjong on iPhone: tap in the hand and it lists every tai and what each player owes. Scoring is free, with no account and no internet needed. The app's interface is in Traditional Chinese.",
+    heading: "",
+    lang: "en",
   },
   {
     source: "404",
@@ -151,6 +162,45 @@ const structuredData = (faq: ReturnType<typeof faqOf>) =>
     }),
   );
 
+const structuredDataEn = (faq: ReturnType<typeof faqOf>) =>
+  ascii(
+    JSON.stringify({
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "MobileApplication",
+          "@id": `${SITE}/#app`,
+          name: "Hu Le",
+          alternateName: NAME,
+          url: `${SITE}/en/`,
+          image: `${SITE}/og.png`,
+          description:
+            "Scoring app for Taiwanese 16-tile mahjong on iPhone. Tap in the hand and it lists every tai and what each player pays.",
+          applicationCategory: "UtilitiesApplication",
+          operatingSystem: "iOS",
+          inLanguage: "zh-Hant-TW",
+          isPartOf: { "@id": `${SITE}/#website` },
+          author: { "@id": `${SITE}/#org` },
+          publisher: { "@id": `${SITE}/#org` },
+          featureList: [
+            "Taiwanese 16-tile mahjong scoring",
+            "Every tai line listed with its value",
+            "What each player pays",
+            "Custom tai values (full version)",
+            "Game history (full version)",
+          ],
+          ...(APP_STORE_URL
+            ? {
+                installUrl: APP_STORE_URL,
+                offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+              }
+            : {}),
+        },
+        { "@type": "FAQPage", "@id": `${SITE}/en/#faq`, inLanguage: "en", mainEntity: faq },
+      ],
+    }),
+  );
+
 const tabs = [
   { href: "/#how", label: "怎麼算", home: true },
   { href: "/#rules", label: "規則", home: true },
@@ -158,10 +208,50 @@ const tabs = [
   { href: "/support/", label: "支援" },
   { href: "/privacy/", label: "隱私權政策" },
   { href: "/terms/", label: "使用條款" },
+  { href: "/en/", label: "English", lang: "en" },
 ];
 
+const tabsEn = [
+  { href: "/en/#how", label: "How it works" },
+  { href: "/en/#rules", label: "Rules" },
+  { href: "/en/#plans", label: "Plans" },
+  { href: "/en/#faq", label: "FAQ" },
+  { href: "/support/", label: "Support" },
+  { href: "/privacy/", label: "Privacy" },
+  { href: "/terms/", label: "Terms" },
+  { href: "/", label: "中文", lang: "zh-Hant-TW" },
+];
+
+const footerFor = (en: boolean) =>
+  en
+    ? `<p class="foot-brand">Hu Le | Taiwan 16-tile mahjong scorer for iPhone</p>
+<p>Contact: <a href="mailto:${EMAIL}">${EMAIL}</a></p>
+<nav aria-label="Footer">
+<a href="/en/#plans">Plans and pricing</a>
+<a href="/en/#faq">FAQ</a>
+<a href="/support/">Support</a>
+<a href="/privacy/">Privacy</a>
+<a href="/terms/">Terms</a>
+</nav>
+<p class="copy">© ${YEAR} ${COMPANY} All rights reserved.</p>
+<p class="copy">Apple, the App Store and iPhone are trademarks of Apple Inc.</p>`
+    : `<p class="foot-brand">${NAME}｜台灣十六張麻將計台 App</p>
+<p>聯絡信箱：<a href="mailto:${EMAIL}">${EMAIL}</a></p>
+<nav aria-label="頁尾">
+<a href="/#plans">方案與價格</a>
+<a href="/#faq">常見問題</a>
+<a href="/support/">支援</a>
+<a href="/privacy/">隱私權政策</a>
+<a href="/terms/">使用條款</a>
+</nav>
+<p class="copy">© ${YEAR} ${COMPANY} All rights reserved.</p>
+<p class="copy">Apple、App Store 與 iPhone 為 Apple Inc. 的商標。</p>`;
+
 const pageContent = (page: Page) =>
-  joinCjkLines(read(`src/pages/${page.source}.html`)).replace("{{STORE}}", store);
+  joinCjkLines(read(`src/pages/${page.source}.html`)).replace(
+    "{{STORE}}",
+    storeFor(page.lang === "en"),
+  );
 
 const layout = (page: Page) => {
   const content = pageContent(page);
@@ -169,18 +259,31 @@ const layout = (page: Page) => {
     ? `<main class="doc">\n<h1>${page.heading}</h1>\n${content}</main>`
     : `<main>\n${content}</main>`;
   const url = `${SITE}${pathOf(page)}`;
-  const nav = tabs
+  const en = page.lang === "en";
+  const nav = (en ? tabsEn : tabs)
     .map((tab) => {
       const current = tab.href === pathOf(page) ? ' aria-current="page"' : "";
-      return `<a href="${tab.href}"${current}>${tab.label}</a>`;
+      const lang = "lang" in tab ? ` lang="${tab.lang}" hreflang="${tab.lang}"` : "";
+      return `<a href="${tab.href}"${lang}${current}>${tab.label}</a>`;
     })
     .join("\n");
   const ld =
     page.source === "index"
       ? `\n<script type="application/ld+json">${structuredData(faqOf(content))}</script>`
-      : "";
+      : en
+        ? `\n<script type="application/ld+json">${structuredDataEn(faqOf(content))}</script>`
+        : "";
+  const twin = page.source === "index" || en;
+  const alternates = twin
+    ? `<link rel="alternate" hreflang="zh-Hant-TW" href="${SITE}/">
+<link rel="alternate" hreflang="en" href="${SITE}/en/">
+<link rel="alternate" hreflang="x-default" href="${SITE}/">
+`
+    : `<link rel="alternate" hreflang="zh-Hant-TW" href="${url}">
+<link rel="alternate" hreflang="x-default" href="${url}">
+`;
   return `<!doctype html>
-<html lang="zh-Hant-TW">
+<html lang="${en ? "en" : "zh-Hant-TW"}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -193,18 +296,16 @@ ${
   page.hidden
     ? ""
     : `<link rel="canonical" href="${url}">
-<link rel="alternate" hreflang="zh-Hant-TW" href="${url}">
-<link rel="alternate" hreflang="x-default" href="${url}">
-`
+${alternates}`
 }<meta property="og:site_name" content="${NAME}">
 <meta property="og:type" content="website">
-<meta property="og:locale" content="zh_TW">
+<meta property="og:locale" content="${en ? "en_US" : "zh_TW"}">
 <meta property="og:title" content="${page.title}">
 <meta property="og:description" content="${page.description}">
 ${page.hidden ? "" : `<meta property="og:url" content="${url}">\n`}<meta property="og:image" content="${SITE}/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="胡了 App 的算台結果畫面">
+<meta property="og:image:alt" content="${en ? "Result screen of the Hu Le app" : "胡了 App 的算台結果畫面"}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -212,24 +313,14 @@ ${page.hidden ? "" : `<meta property="og:url" content="${url}">\n`}<meta propert
 </head>
 <body>
 <header class="top">
-<a class="brand" href="/">${NAME}</a>
-<nav aria-label="主要">
+<a class="brand" href="${en ? "/en/" : "/"}"${en ? ' lang="zh-Hant-TW"' : ""}>${NAME}</a>
+<nav aria-label="${en ? "Main" : "主要"}">
 ${nav}
 </nav>
 </header>
 ${main}
 <footer class="foot">
-<p class="foot-brand">${NAME}｜台灣十六張麻將計台 App</p>
-<p>聯絡信箱：<a href="mailto:${EMAIL}">${EMAIL}</a></p>
-<nav aria-label="頁尾">
-<a href="/#plans">方案與價格</a>
-<a href="/#faq">常見問題</a>
-<a href="/support/">支援</a>
-<a href="/privacy/">隱私權政策</a>
-<a href="/terms/">使用條款</a>
-</nav>
-<p class="copy">© ${YEAR} ${COMPANY} All rights reserved.</p>
-<p class="copy">Apple、App Store 與 iPhone 為 Apple Inc. 的商標。</p>
+${footerFor(en)}
 </footer>
 </body>
 </html>

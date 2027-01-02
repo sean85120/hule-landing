@@ -6,6 +6,8 @@ import { test } from "node:test";
 const root = path.join(import.meta.dirname, "..");
 const dist = path.join(root, "dist");
 const files = ["index.html", "privacy/index.html", "support/index.html", "terms/index.html"];
+const enFile = "en/index.html";
+const everyPage = [...files, enFile];
 const read = (file: string) => readFileSync(path.join(dist, file), "utf8");
 const SITE = "https://hule.kairosaitech.com";
 const urlOf = (file: string) => (file === "index.html" ? "/" : `/${path.dirname(file)}/`);
@@ -13,7 +15,7 @@ const ldJson = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g;
 const ldText = (html: string) => [...html.matchAll(ldJson)].map((m) => m[1]).join("");
 
 test("every local link and asset exists", () => {
-  for (const file of files) {
+  for (const file of everyPage) {
     const html = read(file);
     for (const [, url] of html.matchAll(/(?:href|src|srcset)="(\/[^"#]*)"/g)) {
       const target = url.endsWith("/") ? `${url}index.html` : url;
@@ -28,7 +30,7 @@ test("every local link and asset exists", () => {
 test("the heading font covers every character on the site", () => {
   const covered = new Set(readFileSync(path.join(root, "public/fonts/chars.txt"), "utf8"));
   const missing = new Set(
-    [...files, "404.html"]
+    [...everyPage, "404.html"]
       .flatMap((file) => [...read(file).replace(/\s/g, "")])
       .filter((c) => !covered.has(c)),
   );
@@ -36,7 +38,7 @@ test("the heading font covers every character on the site", () => {
 });
 
 test("no page claims photo recognition or has unfilled placeholders", () => {
-  for (const file of files) {
+  for (const file of everyPage) {
     assert.doesNotMatch(read(file), /拍照|相簿|辨識|\{\{|—|–/, file);
   }
 });
@@ -52,7 +54,7 @@ test("the product name keeps its space", () => {
 
 test("pages load nothing from another origin and run no code", () => {
   const sameOrigin = new RegExp(`^(\\/(?!\\/)|#|mailto:|${SITE.replace(/\./g, "\\.")}(/|$))`);
-  for (const file of files) {
+  for (const file of everyPage) {
     const html = read(file).replace(ldJson, "");
     assert.doesNotMatch(
       html,
@@ -105,7 +107,7 @@ test("pages that name the monthly plan also name the yearly plan", () => {
 test("every page has a canonical URL, social tags and a unique title and description", () => {
   const titles = new Set<string>();
   const descriptions = new Set<string>();
-  for (const file of files) {
+  for (const file of everyPage) {
     const html = read(file);
     const url = `${SITE}${urlOf(file)}`;
     assert.match(html, new RegExp(`<link rel="canonical" href="${url}">`), file);
@@ -117,8 +119,8 @@ test("every page has a canonical URL, social tags and a unique title and descrip
     assert.ok(image.startsWith(`${SITE}/`), `${file} og:image ${image}`);
     assert.ok(existsSync(path.join(dist, image.slice(SITE.length))), `${file} missing ${image}`);
   }
-  assert.equal(titles.size, files.length);
-  assert.equal(descriptions.size, files.length);
+  assert.equal(titles.size, everyPage.length);
+  assert.equal(descriptions.size, everyPage.length);
   assert.ok(!titles.has("") && !descriptions.has(""));
 });
 
@@ -220,7 +222,7 @@ test("llms-full.txt carries every page as plain text", () => {
   assert.doesNotMatch(full, /<[a-z/]|&#|\{\{/i);
   for (const word of ["清一色", "大三元", "常見問題", "使用條款", "隱私權政策", "NT$450"])
     assert.ok(full.includes(word), `llms-full.txt lacks ${word}`);
-  for (const file of files) assert.ok(full.includes(`${SITE}${urlOf(file)}`), file);
+  for (const file of everyPage) assert.ok(full.includes(`${SITE}${urlOf(file)}`), file);
 });
 
 test("the nav reaches every page and every home section", () => {
@@ -239,7 +241,7 @@ test("the nav reaches every page and every home section", () => {
 test("crawler files list the pages and point at the sitemap", () => {
   const sitemap = read("sitemap.xml");
   const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  assert.deepEqual([...locs].sort(), files.map((file) => `${SITE}${urlOf(file)}`).sort());
+  assert.deepEqual([...locs].sort(), everyPage.map((file) => `${SITE}${urlOf(file)}`).sort());
   const robots = read("robots.txt");
   assert.match(robots, new RegExp(`^Sitemap: ${SITE}/sitemap\\.xml$`, "m"));
   assert.doesNotMatch(robots, /^Disallow: \/\s*$/m);
@@ -359,7 +361,7 @@ test("each sample's tai lines add up to its total", () => {
 });
 
 test("every app screenshot has a light and a dark version and alt text", () => {
-  for (const file of files) {
+  for (const file of everyPage) {
     const html = read(file);
     for (const picture of html.matchAll(/<picture[\s\S]*?<\/picture>/g)) {
       const light = picture[0].match(/<img[^>]*src="\/screens\/([^"]+)-light\.jpg"/)?.[1];
@@ -374,4 +376,188 @@ test("every app screenshot has a light and a dark version and alt text", () => {
   for (const shot of ["home", "hand", "round", "result", "rules", "settings"]) {
     assert.match(home, new RegExp(`/screens/${shot}-light\\.jpg`));
   }
+});
+
+test("the English page is linked both ways and stays in English", () => {
+  const en = read(enFile);
+  const zh = read("index.html");
+  assert.match(en, /<html lang="en">/);
+  assert.match(en, /<meta property="og:locale" content="en_US">/);
+  for (const html of [en, zh]) {
+    assert.match(html, new RegExp(`<link rel="alternate" hreflang="zh-Hant-TW" href="${SITE}/">`));
+    assert.match(html, new RegExp(`<link rel="alternate" hreflang="en" href="${SITE}/en/">`));
+    assert.match(html, new RegExp(`<link rel="alternate" hreflang="x-default" href="${SITE}/">`));
+  }
+  assert.match(en, new RegExp(`<link rel="canonical" href="${SITE}/en/">`));
+  for (const file of files) {
+    const nav = read(file).match(/<nav[^>]*>([\s\S]*?)<\/nav>/)?.[1] ?? "";
+    assert.ok(nav.includes('href="/en/"'), `${file} nav lacks the English link`);
+  }
+  const nav = en.match(/<nav[^>]*>([\s\S]*?)<\/nav>/)?.[1] ?? "";
+  for (const href of [
+    "/en/#how",
+    "/en/#rules",
+    "/en/#plans",
+    "/en/#faq",
+    "/support/",
+    "/privacy/",
+    "/terms/",
+    "/",
+  ])
+    assert.ok(nav.includes(`href="${href}"`), `English nav lacks ${href}`);
+  const footer = en.match(/<footer[\s\S]*?<\/footer>/)?.[0] ?? "";
+  assert.match(footer, /href="mailto:support@kairosaitech\.com"/);
+  assert.match(footer, /© \d{4} Kairos\.ai Co\., Ltd\. All rights reserved\./);
+  const comingSoon = zh.includes("即將上架");
+  assert.match(en, comingSoon ? /Coming soon to the App Store/ : /Download on the App Store/);
+});
+
+test("the English plans show the USD prices and the renewal terms", () => {
+  const html = read(enFile);
+  const plans = html.match(/<section class="price" id="plans">[\s\S]*?<\/section>/)?.[0] ?? "";
+  const cards = [...plans.matchAll(/<h3>([^<]+)<\/h3>\s*<p class="amount">([\s\S]*?)<\/p>/g)].map(
+    ([, name, amount]) => [
+      name,
+      amount
+        .replace(/<[^>]+>/g, "")
+        .replace(/\s+/g, " ")
+        .trim(),
+    ],
+  );
+  assert.deepEqual(cards, [
+    ["Free", "US$0"],
+    ["Monthly", "US$0.99 / month"],
+    ["Yearly", "US$9.99 / year"],
+    ["Lifetime", "US$14.99"],
+  ]);
+  assert.match(plans, /3-day free trial/);
+  assert.match(plans, /at least 24 hours before/);
+  assert.match(plans, /Not a subscription/);
+  assert.match(plans, /NT\$30 a\s+month, NT\$300 a year, NT\$450 Lifetime/);
+  assert.match(plans, /href="\/terms\/"/);
+  const yearlySaving = (0.99 * 12 - 9.99).toFixed(2);
+  assert.ok(plans.includes(`US$${yearlySaving} less than twelve monthly payments`));
+  for (const file of ["llms.txt", "llms-full.txt"]) {
+    const text = read(file);
+    for (const price of ["US$0.99", "US$9.99", "US$14.99"])
+      assert.ok(text.includes(price), `${file} lacks ${price}`);
+  }
+});
+
+test("the English FAQ matches its JSON-LD", () => {
+  const html = read(enFile);
+  const blocks = [...html.matchAll(ldJson)].map((m) => JSON.parse(m[1]));
+  assert.equal(blocks.length, 1);
+  const graph = blocks[0]["@graph"];
+  assert.deepEqual(
+    graph.map((node: { "@type": string }) => node["@type"]),
+    ["MobileApplication", "FAQPage"],
+  );
+  assert.equal(graph[0].inLanguage, "zh-Hant-TW");
+  assert.equal(graph[1].inLanguage, "en");
+  assert.equal("offers" in graph[0], !html.includes("Coming soon"));
+  assert.doesNotMatch(ldText(html), /</);
+  const section = html.match(/<section class="faq"[\s\S]*?<\/section>/)?.[0] ?? "";
+  const text = (s: string) =>
+    s
+      .replace(/<[^>]+>/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+  const visible = [...section.matchAll(/<dt>([\s\S]*?)<\/dt>\s*<dd>([\s\S]*?)<\/dd>/g)].map(
+    ([, q, a]) => [text(q), text(a)],
+  );
+  assert.equal(visible.length, (section.match(/<dt\b/g) ?? []).length);
+  assert.ok(visible.length >= 8);
+  const faq = graph[1].mainEntity.map((q: { name: string; acceptedAnswer: { text: string } }) => [
+    q.name,
+    q.acceptedAnswer.text,
+  ]);
+  assert.deepEqual(faq, visible);
+});
+
+test("the English page says the interface is Chinese and keeps its claims inside the policy", () => {
+  const html = read(enFile);
+  const text = html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+  assert.match(text, /interface is in Traditional Chinese for now/);
+  assert.match(
+    html,
+    /<meta name="description" content="[^"]*interface is in Traditional Chinese\.">/,
+  );
+  assert.match(
+    read("llms.txt"),
+    /English overview of Hu Le \(the app's interface is Traditional Chinese\)/,
+  );
+  assert.match(text, /Is the app available in English\? Not yet\..*Traditional Chinese for now/);
+  assert.doesNotMatch(text, /never uploaded(?! by the app)/);
+  assert.doesNotMatch(html, /<a [^>]*\slang="[^"]*"[^>]*>\s*[A-Za-z]/);
+  assert.match(html, /<span lang="zh-Hant-TW">恢復購買<\/span>/);
+});
+
+test("English payment facts are stated in the FAQ and the fine print, and only one way", () => {
+  const html = read(enFile);
+  const faq = html.match(/<section class="faq"[\s\S]*?<\/section>/)?.[0] ?? "";
+  const fine = html.match(/<p class="fine">[\s\S]*?<\/p>/)?.[0] ?? "";
+  const flat = (s: string) => s.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+  for (const fact of [
+    /US\$0\.99 a month, US\$9\.99 a year, or US\$14\.99 for Lifetime/,
+    /3 days free on your first monthly or yearly subscription/,
+    /Cancel at least 24 hours before it ends/,
+    /otherwise the subscription starts automatically/,
+    /Each Apple Account gets one trial/,
+    /Cancel at least 24 hours before the period ends to stop renewal/,
+    /Lifetime is not a subscription and never renews/,
+  ])
+    assert.match(flat(faq), fact);
+  for (const fact of [
+    /Monthly and yearly plans renew automatically/,
+    /Cancel at least 24 hours before the period ends to stop renewal/,
+    /you keep access until the period ends/,
+    /nothing is charged during the trial/,
+    /the subscription starts and is charged automatically/,
+    /Each Apple Account gets one trial/,
+  ])
+    assert.match(flat(fine), fact);
+  const all = flat(html);
+  for (const [, n] of all.matchAll(/(\d+)[- ]days?\b/g)) assert.equal(n, "3", `trial length ${n}`);
+  for (const [, n] of all.matchAll(/(\d+) hours\b/g)) assert.equal(n, "24", `notice ${n}`);
+  assert.ok((all.match(/3-day|3 days/g) ?? []).length >= 3);
+  assert.doesNotMatch(all, /US\$(?!0(?![.\d])|0\.99\b|9\.99\b|14\.99\b|1\.89\b)/);
+});
+
+test("Chinese payment facts are stated in the FAQ and the fine print, and only one way", () => {
+  const html = read("index.html");
+  const faq = html.match(/<section class="faq"[\s\S]*?<\/section>/)?.[0] ?? "";
+  const fine = html.match(/<p class="fine">[\s\S]*?<\/p>/)?.[0] ?? "";
+  const flat = (s: string) => s.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+  for (const fact of [
+    /月費 NT\$30、年費 NT\$300，或買斷 NT\$450/,
+    /3 天免費試用/,
+    /試用結束前至少 24 小時取消就不會被收費/,
+    /每個 Apple 帳號只能試用一次/,
+    /到期前至少 24 小時取消即可停止續訂/,
+    /買斷不是訂閱，不會續訂/,
+  ])
+    assert.match(flat(faq), fact);
+  for (const fact of [
+    /月費與年費會自動續訂/,
+    /到期前至少 24 小時取消即可停止續訂/,
+    /取消後可用到當期結束/,
+    /試用不扣款/,
+    /每個 Apple 帳號只能試用一次/,
+  ])
+    assert.match(flat(fine), fact);
+  const all = flat(html);
+  for (const [, n] of all.matchAll(/(\d+) 天/g)) assert.equal(n, "3", `試用 ${n} 天`);
+  for (const [, n] of all.matchAll(/至少 (\d+) 小時/g)) assert.equal(n, "24", `notice ${n}`);
+});
+
+test("English links point at anchors that exist and stay on the English page", () => {
+  const html = read(enFile);
+  for (const [, id] of html.matchAll(/href="\/en\/#([^"]+)"/g))
+    assert.ok(html.includes(`id="${id}"`), `/en/#${id} has no target`);
+  const footer = html.match(/<footer[\s\S]*?<\/footer>/)?.[0] ?? "";
+  assert.doesNotMatch(footer, /href="\/#/);
+  for (const id of ["plans", "faq"]) assert.ok(footer.includes(`href="/en/#${id}"`), id);
+  assert.match(html, /<a class="brand" href="\/en\/"/);
+  assert.match(read("index.html"), /<a class="brand" href="\/">/);
 });

@@ -339,9 +339,13 @@ a.store:active {
 }
 
 .plan .amount b {
-  font-size: 2rem;
+  font-size: 1.85rem;
   line-height: 1.2;
   color: var(--num);
+}
+
+.plans > .plan {
+  padding-inline: 20px;
 }
 
 .plan li {
