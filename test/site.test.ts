@@ -190,7 +190,7 @@ test("every page has a footer with the contact email, links and a copyright line
   for (const file of files) {
     const footer = read(file).match(/<footer[\s\S]*?<\/footer>/)?.[0] ?? "";
     assert.match(footer, /href="mailto:support@kairosaitech\.com"/, file);
-    assert.match(footer, /© \d{4} Kairos AI Tech\. All rights reserved\./, file);
+    assert.match(footer, /© \d{4} Kairos\.ai Co\., Ltd\. All rights reserved\./, file);
     for (const href of ["/#plans", "/#faq", "/support/", "/privacy/", "/terms/"])
       assert.ok(footer.includes(`href="${href}"`), `${file} footer lacks ${href}`);
   }

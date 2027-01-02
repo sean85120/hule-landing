@@ -4,7 +4,7 @@ import path from "node:path";
 const APP_STORE_URL = "";
 const SITE = "https://hule.kairosaitech.com";
 const NAME = "胡了";
-const COMPANY = "Kairos AI Tech";
+const COMPANY = "Kairos.ai Co., Ltd.";
 const EMAIL = "support@kairosaitech.com";
 const YEAR = new Date().getFullYear();
 
@@ -228,7 +228,7 @@ ${main}
 <a href="/privacy/">隱私權政策</a>
 <a href="/terms/">使用條款</a>
 </nav>
-<p class="copy">© ${YEAR} ${COMPANY}. All rights reserved.</p>
+<p class="copy">© ${YEAR} ${COMPANY} All rights reserved.</p>
 <p class="copy">Apple、App Store 與 iPhone 為 Apple Inc. 的商標。</p>
 </footer>
 </body>
