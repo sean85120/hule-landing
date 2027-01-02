@@ -7,7 +7,7 @@
 - 玩法：台灣十六張麻將（不是日本麻將，不是十三張）。
 - 計台免費：手動點牌、計台、範例、預設台數表、所有設定與主題都免費，不需要帳號，計台也不需要網路。
 - 台數：App 內建 40 條預設台數（1 到 24 台），首頁列出全部，也有三手範例（平胡、清一色、大三元）的逐條計算。
-- 完整版：解鎖自訂台數規則與牌局紀錄，三種擇一：月費 NT$30／月、年費 NT$300／年（兩者自動續訂，可隨時取消，第一次訂閱享 3 天免費試用）、買斷 NT$450（一次付款，永久使用，不是訂閱）。台灣售價，其他地區以 App Store 顯示為準。
+- 完整版：解鎖自訂台數規則與牌局紀錄，三種擇一：月費 NT$30／月、年費 NT$300／年（兩者自動續訂，可隨時取消，第一次訂閱享 3 天免費試用）、買斷 NT$450（一次付款，永久使用，不是訂閱）。台灣售價，其他地區以 App Store 顯示為準。美國售價：月費 US$0.99、年費 US$9.99、買斷 US$14.99。
 - 隱私：App 不收集、不上傳任何個人資料，不含分析工具或廣告。牌局紀錄存在使用者的手機，App 不會上傳。
 - 平台：iOS。目前尚未在 App Store 上架。
 - 金額只供牌友之間結算參考，App 不處理牌友之間的金錢。
@@ -432,3 +432,109 @@ only learns whether the unlock is owned. Results history is stored on the device
 uploads it, though iCloud or computer backup includes it if turned on. It can be deleted in
 Settings, including after a refund. Contact:
 support@kairosaitech.com.
+
+## Hu Le | Taiwan 16-tile mahjong scorer for iPhone
+
+https://hule.kairosaitech.com/en/
+
+### Hu Le,
+every tai scored and shown
+A scoring app for Taiwanese 16-tile mahjong. Tap in the hand and it lists every tai and what
+each player owes. The app's interface is in Traditional Chinese for now.
+Coming soon to the App Store See how it works
+
+### Tap in the winning hand
+Pick characters, dots, bamboo, honors and flowers one by one, and record each chow, pung,
+exposed kong and concealed kong as its own group. Then choose the dealer, the streak, the seat
+wind and how the hand was won.
+Every tai line is listed with its name and value, and what each player pays is spelled out for
+a win off a discard or a self-draw. Amounts are for reference between friends only; the app
+only calculates and handles no money.
+
+### 40 built-in tai rules
+The app ships with 40 default tai rules, worth 1 to 24 tai each. In the full version every
+rule can be switched on or off and given your own value, so the table matches the one your
+group plays by. A reset brings back the defaults.
+The complete rule table and three worked hands (pinghu, pure flush, big three dragons) are on
+the Traditional Chinese page.
+
+### Scoring is free. The full version has three ways to buy.
+Tapping in tiles, scoring, the samples, the default rule table, and every setting and theme are
+free. The full version (胡了 完整版 ) unlocks custom tai
+values and game history: each scored hand is saved on your phone, never uploaded by the app, and
+can be deleted at any time. Pick a monthly plan, a yearly plan or Lifetime.
+
+### Free
+US$0
+- Tap in tiles and score by hand
+- Samples and the 40 default tai rules
+- All settings and themes
+- No account, and scoring works offline
+
+### Monthly
+US$0.99 / month
+- Full version: custom tai values and game history
+- Renews every month, cancel any time
+- 3-day free trial for first-time subscribers
+
+### Yearly
+US$9.99 / year
+- Full version: custom tai values and game history
+- Renews every year, cancel any time
+- US$1.89 less than twelve monthly payments
+- 3-day free trial for first-time subscribers
+
+### Lifetime
+US$14.99
+- Full version: custom tai values and game history
+- Pay once, use forever
+- Not a subscription, never renews
+Prices shown are US prices; other regions show the price from the App Store (in Taiwan: NT$30 a
+month, NT$300 a year, NT$450 Lifetime). Apple handles payment and charges your Apple Account.
+Monthly and yearly plans renew automatically. Cancel at least 24 hours before the period ends to
+stop renewal, in iPhone Settings › Apple Account › Subscriptions; you keep access until the
+period ends. The 3-day free trial is for your first subscription only: nothing is charged during
+the trial, and if you do not cancel at least 24 hours before it ends the subscription starts and
+is charged automatically. Each Apple Account gets one trial. On a new phone, use Restore
+Purchases in the app's Settings. See the
+terms (Traditional Chinese with an English summary).
+
+### Frequently asked questions
+What is Hu Le?
+Hu Le is an iOS app that scores Taiwanese 16-tile mahjong. You tap in the hand and fill in
+the round, and it lists every scoring line with its tai and works out what each player pays.
+Which kind of mahjong does it score?
+Taiwanese 16-tile mahjong, not Japanese mahjong and not the 13-tile game. It includes 40
+default tai rules, worth 1 to 24 tai.
+Is the app available in English?
+Not yet. The app's interface, including the rule names and the purchase screen, is in
+Traditional Chinese for now. This page gives the prices and terms in English so you can see
+what the app does and what it costs before you try it.
+How much does Hu Le cost?
+Scoring is free: tapping in tiles, scoring, the samples, the default rule table, and all
+settings and themes. The full version (custom tai values and game history) is US$0.99 a
+month, US$9.99 a year, or US$14.99 for Lifetime; pick one. These are US prices, and other
+regions show the App Store price.
+Is there a free trial?
+Yes, 3 days free on your first monthly or yearly subscription, with no charge during the
+trial. Cancel at least 24 hours before it ends to avoid being charged; otherwise the
+subscription starts automatically. Each Apple Account gets one trial.
+How do I cancel a subscription?
+Open iPhone Settings › Apple Account › Subscriptions and cancel there. Cancel at least 24
+hours before the period ends to stop renewal, and you keep access until the period ends.
+Lifetime is not a subscription and never renews.
+Do I need an account or an internet connection?
+No account is needed, and scoring works offline. All calculation happens on your phone.
+Does Hu Le collect or upload my data?
+No. The app collects and uploads no personal data and has no analytics or ads. Game history
+is stored on your phone, never uploaded by the app, and can be deleted at any time.
+Does the app handle real money?
+No. Amounts are for reference between friends only. The app only calculates and handles no
+money.
+Is there an Android version?
+Not at the moment; Hu Le is iOS only.
+I changed phones. How do I get my full version back?
+Sign in with the same Apple Account, open Settings in the app and tap
+恢復購買 (Restore Purchases).
+How do I contact you?
+Email support@kairosaitech.com.
