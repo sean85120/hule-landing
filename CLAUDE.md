@@ -25,7 +25,7 @@ Tests and `html-validate` read `dist/`, so build first. The pre-push hook and CI
 
 `scripts/build.ts` is the whole generator. It holds the shared layout (head, header, footer), the `pages` table (title, description, heading, output path), `APP_STORE_URL` and the `{{STORE}}` placeholder. `src/pages/*.html` are only the contents of `<main>`. `public/` and `src/styles.css` are copied as they are. Scripts run through Node's type stripping, so TypeScript in them must be erasable (no enums or namespaces).
 
-A new page needs an entry in `pages` in `scripts/build.ts` and in `files` in `test/site.test.ts`.
+A new page needs an entry in `pages` in `scripts/build.ts` and in `files` in `test/site.test.ts`. The English home page (`src/pages/en.html`, `lang: "en"` in `pages`) is the exception: it has its own nav, footer, hreflang pair with the Chinese home page and its own `FAQPage` JSON-LD, and is listed as `enFile` in the tests. Its plan cards carry the US prices (US$0.99 a month, US$9.99 a year, US$14.99 Lifetime), so a price change has to reach both home pages and `public/llms.txt`.
 
 While `APP_STORE_URL` is empty the page says the app is coming soon.
 
