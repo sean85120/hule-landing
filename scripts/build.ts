@@ -62,7 +62,7 @@ const pages: Page[] = [
     target: "en/index.html",
     title: "Hu Le | Taiwan 16-tile mahjong scorer for iPhone",
     description:
-      "Hu Le scores Taiwanese 16-tile mahjong on iPhone: tap in the hand and it lists every tai and what each player owes. Scoring is free, with no account and no internet needed.",
+      "Hu Le scores Taiwanese 16-tile mahjong on iPhone: tap in the hand and it lists every tai and what each player owes. Scoring is free, with no account and no internet needed. The app's interface is in Traditional Chinese.",
     heading: "",
     lang: "en",
   },

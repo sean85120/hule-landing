@@ -14,7 +14,7 @@
 
 ## 頁面
 
-- [English home page](https://hule.kairosaitech.com/en/): Hu Le in English. What it does, US prices (US$0.99 a month, US$9.99 a year, US$14.99 Lifetime, 3-day free trial), FAQ.
+- [English home page](https://hule.kairosaitech.com/en/): English overview of Hu Le (the app's interface is Traditional Chinese). What it does, US prices (US$0.99 a month, US$9.99 a year, US$14.99 Lifetime, 3-day free trial), FAQ.
 - [首頁](https://hule.kairosaitech.com/): App 介紹、三手範例、App 畫面、完整台數表、方案價格與常見問題。
 - [支援](https://hule.kairosaitech.com/support/): 使用方式、常見問題與聯絡信箱 support@kairosaitech.com。
 - [隱私權政策](https://hule.kairosaitech.com/privacy/): App 與本網站的隱私權政策。

@@ -479,6 +479,14 @@ test("the English page says the interface is Chinese and keeps its claims inside
   const html = read(enFile);
   const text = html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
   assert.match(text, /interface is in Traditional Chinese for now/);
+  assert.match(
+    html,
+    /<meta name="description" content="[^"]*interface is in Traditional Chinese\.">/,
+  );
+  assert.match(
+    read("llms.txt"),
+    /English overview of Hu Le \(the app's interface is Traditional Chinese\)/,
+  );
   assert.match(text, /Is the app available in English\? Not yet\..*Traditional Chinese for now/);
   assert.doesNotMatch(text, /never uploaded(?! by the app)/);
   assert.doesNotMatch(html, /<a [^>]*\slang="[^"]*"[^>]*>\s*[A-Za-z]/);
@@ -513,7 +521,7 @@ test("English payment facts are stated in the FAQ and the fine print, and only o
   for (const [, n] of all.matchAll(/(\d+)[- ]days?\b/g)) assert.equal(n, "3", `trial length ${n}`);
   for (const [, n] of all.matchAll(/(\d+) hours\b/g)) assert.equal(n, "24", `notice ${n}`);
   assert.ok((all.match(/3-day|3 days/g) ?? []).length >= 3);
-  assert.doesNotMatch(all, /US\$(?!0\b|0\.99\b|9\.99\b|14\.99\b|1\.89\b)/);
+  assert.doesNotMatch(all, /US\$(?!0(?![.\d])|0\.99\b|9\.99\b|14\.99\b|1\.89\b)/);
 });
 
 test("Chinese payment facts are stated in the FAQ and the fine print, and only one way", () => {
