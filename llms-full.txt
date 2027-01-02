@@ -1,0 +1,434 @@
+# 胡了
+
+> 胡了是台灣十六張麻將的計台 iOS App。使用者自己點牌、填這一局，App 把每一條台數的名目和台數逐條列出，並算出各家該付多少。
+
+重點事實：
+
+- 玩法：台灣十六張麻將（不是日本麻將，不是十三張）。
+- 計台免費：手動點牌、計台、範例、預設台數表、所有設定與主題都免費，不需要帳號，計台也不需要網路。
+- 台數：App 內建 40 條預設台數（1 到 24 台），首頁列出全部，也有三手範例（平胡、清一色、大三元）的逐條計算。
+- 完整版：解鎖自訂台數規則與牌局紀錄，三種擇一：月費 NT$30／月、年費 NT$300／年（兩者自動續訂，可隨時取消，第一次訂閱享 3 天免費試用）、買斷 NT$450（一次付款，永久使用，不是訂閱）。台灣售價，其他地區以 App Store 顯示為準。
+- 隱私：App 不收集、不上傳任何個人資料，不含分析工具或廣告。牌局紀錄存在使用者的手機，App 不會上傳。
+- 平台：iOS。目前尚未在 App Store 上架。
+- 金額只供牌友之間結算參考，App 不處理牌友之間的金錢。
+
+## 胡了｜台灣十六張麻將計台 App
+
+https://hule.kairosaitech.com/
+
+### 胡了，
+一台一台算給你看
+台灣十六張麻將計台。點牌、填這一局，台數和各家該付多少馬上列出來。
+即將上架 App Store 看怎麼算
+
+### 用點的，把胡的牌排出來
+萬、筒、條、字、花逐一點選，吃、碰、明槓、暗槓各組分開記。再選莊閒、連莊、風位和胡牌方式，就能算。
+每一條台數都列出名目和台數，放槍或自摸該付多少也寫清楚。金額只供牌友之間結算參考，App
+不處理牌友之間的金錢。
+
+### 先看三手範例
+App
+首頁有三手範例，點一下就把牌排好。範例都用預設的局況：閒家胡、東風東位、沒有連莊。下面是每一條台數怎麼來的。
+
+### 平胡
+放槍平胡，胡一萬。
+一二三萬、五六七萬、一二三筒、四五六筒、七八九條，將五筒。胡一萬，雙頭聽。
+- 平胡 2 台
+- 門清 1 台
+合計 3 台
+
+### 清一色
+碰碰胡，自摸六筒。
+一筒到五筒各三張，將六筒。自摸六筒，多面聽。
+- 五暗刻 8 台
+- 清一色 8 台
+- 碰碰胡 4 台
+- 門清自摸 3 台
+合計 23 台
+
+### 大三元
+三組三元牌，自摸九萬。
+中、發、白各三張，一二三萬、四五六萬，將九萬。自摸九萬，單吊。
+- 大三元 8 台
+- 混一色 4 台
+- 門清自摸 3 台
+- 三暗刻 2 台
+- 獨聽 1 台
+合計 18 台
+
+### App 畫面
+從開始計台到看結果，一共四步。台數表和設定隨時可以翻。
+-
+首頁
+-
+牌面
+-
+這一局
+-
+結果
+-
+台數表
+-
+設定
+
+### 照你們那桌的規矩算
+每一桌的台不一樣。完整版可以把台數表裡的規則一條一條關掉，或改成你們的台數，改壞了可以還原成預設台數。
+底、每台、花的算法和圈風也能存成預設，下一把不用重填。
+
+### 完整台數表
+這是 App 內建的預設台數，共 40
+條，由小到大排。其中標明「只用於見花見字」或「只用於正花正字」的，看設定裡花的算法（對位或見花見字）。完整版可以逐條關掉或改台數，開打前先跟牌友講好。
+
+### 1 台
+莊家
+莊家胡牌或放槍都算。閒家自摸時莊家要多付。
+圈風
+風刻對到圈風。
+門風
+風刻對到門風。
+風牌
+只用於見花見字：每組風刻。
+正花
+只用於正花正字：對到門風的花，每張。
+花槓
+只用於正花正字：春夏秋冬或梅蘭竹菊，每組。
+花牌
+只用於見花見字：每張花。
+三元牌
+中、發、白刻子，每組。大三元、小三元成立時不另計。
+門清
+沒有吃、碰、明槓，暗槓可以。
+自摸
+自己摸進胡牌。
+槓上開花
+門清自摸時，補牌自摸多出來的台。
+海底撈月
+摸最後一張自摸。
+河底撈魚
+最後一張打出被胡。
+搶槓
+胡對手加槓的那張牌，算放槍。
+獨聽
+邊張、中洞、單吊，只聽一張。
+全求人
+五組都開，放槍單吊。
+明槓
+明槓或加槓，每組。
+
+### 2 台
+連莊
+每連一次加的台數。連 N 拉 N，和莊家合計。
+槓上自摸
+已含自摸。關閉時分開計自摸和槓上開花。
+暗槓
+每組，不與明槓重複。
+平胡
+無字、無花、全順、非獨聽、非自摸、聽雙頭。
+無字無花
+只用於見花見字。平胡成立時不重複計。
+三暗刻
+沒碰出來的刻子或暗槓。放槍胡補成的刻子算碰。
+
+### 3 台
+門清自摸
+已含門清、自摸、不求人。關閉時分開計門清和自摸。
+
+### 4 台
+碰碰胡
+五組都是刻子或槓。
+混一色
+一種花色加上字牌。
+小三元
+兩組三元刻子加三元將。
+
+### 5 台
+四暗刻
+不另計三暗刻。
+
+### 8 台
+五暗刻
+五組都是暗刻。不另計三、四暗刻。
+清一色
+只有一種花色，沒有字牌。
+字一色
+整副牌都是字牌。
+大三元
+中、發、白各一組刻子。
+小四喜
+三組風刻加風將。不另計圈風、門風。
+七搶一
+七張花。關閉時花牌逐張計。
+八仙過海
+八張花。關閉時花牌逐張計。
+天聽
+莊家打第一張就宣告聽牌。不另計門清。
+地聽
+兩輪、八張內宣告聽牌。不另計門清。
+
+### 16 台
+大四喜
+東南西北都是刻子。不另計圈風、門風。
+地胡
+閒家第一次摸牌就自摸。不另計門清自摸、天地聽。
+
+### 24 台
+天胡
+莊家配牌後就胡。不另計門清自摸、天地聽。
+
+### 計台免費，完整版三種買法
+手動點牌、計台、範例、預設台數表、所有設定與主題都免費。「胡了 完整版」解鎖自訂台數與牌局紀錄：每一手算出台數後自動存一筆，存在你的手機，App
+不會上傳，可隨時刪除。月費、年費、買斷三種擇一。
+
+### 免費
+NT$0
+- 手動點牌與計台
+- 範例與 40 條預設台數表
+- 所有設定與主題
+- 不需要帳號，計台不需要網路
+
+### 月費
+NT$30 ／月
+- 完整版：自訂台數與牌局紀錄
+- 每月自動續訂，可隨時取消
+- 第一次訂閱享 3 天免費試用
+
+### 年費
+NT$300 ／年
+- 完整版：自訂台數與牌局紀錄
+- 每年自動續訂，可隨時取消
+- 一年比月費省 NT$60
+- 第一次訂閱享 3 天免費試用
+
+### 買斷
+NT$450
+- 完整版：自訂台數與牌局紀錄
+- 一次付款，永久使用
+- 買斷不是訂閱，不會自動續訂
+以上為台灣售價，其他地區以 App Store 顯示的價格為準。付款由 Apple 處理，費用由你的 Apple
+帳號扣款。月費與年費會自動續訂；到期前至少 24 小時取消即可停止續訂，可到 iPhone「設定」›「Apple
+帳號」›「訂閱項目」管理，取消後可用到當期結束。第一次訂閱的 3 天免費試用不扣款，試用結束前至少
+24 小時取消就不會被收費，每個 Apple 帳號只能試用一次。換手機可在「設定」按「恢復購買」。詳見使用條款。
+
+### 常見問題
+胡了是什麼 App？
+胡了是台灣十六張麻將的計台 iOS App。你自己點牌、填這一局，App
+把每一條台數的名目和台數逐條列出來，並算出各家該付多少。
+胡了算的是哪一種麻將？
+台灣十六張麻將，不是日本麻將，也不是十三張。內建 40 條預設台數（1 到 24
+台），首頁的台數表全部列出。
+胡了要錢嗎？多少錢？
+計台免費：手動點牌、計台、範例、預設台數表、所有設定與主題都不用付費。完整版（自訂台數與牌局紀錄）可選月費
+NT$30、年費 NT$300，或買斷 NT$450，三種擇一。以上為台灣售價，其他地區以 App Store
+顯示的價格為準。
+有免費試用嗎？
+月費與年費第一次訂閱享 3 天免費試用，試用期間不扣款。試用結束前至少 24
+小時取消就不會被收費；沒有取消，試用結束時會自動開始收費。每個 Apple 帳號只能試用一次。
+怎麼取消訂閱？
+到 iPhone「設定」›「Apple 帳號」›「訂閱項目」取消。到期前至少 24
+小時取消即可停止續訂，取消後可用到當期結束。買斷不是訂閱，不會續訂。
+需要帳號或網路嗎？
+不需要帳號，計台也不需要網路，所有計算都在手機上完成。
+胡了會收集或上傳我的資料嗎？
+不會。App 不收集、不上傳任何個人資料，不含分析工具或廣告。牌局紀錄存在你的手機，App
+不會上傳，可隨時刪除。
+算出來的金額是真的要付錢嗎？
+金額只供牌友之間線下結算參考。App 只做計算，不經手任何金錢。
+有 Android 版嗎？
+目前只有 iOS 版。
+換手機後買過的完整版怎麼辦？
+在新手機登入同一個 Apple 帳號，到「設定」按「恢復購買」。
+怎麼聯絡你們？
+請寄信到 support@kairosaitech.com。
+
+## 隱私權政策｜胡了
+
+https://hule.kairosaitech.com/privacy/
+
+適用於「胡了」iOS App；本網站另見文末。
+
+### 一句話
+「胡了」不收集、不上傳任何個人資料。所有計算都在您的 iPhone 上完成，資料存在這支手機上。
+
+### 不收集任何資料
+- 不需要帳號，沒有登入。
+- App 本身不連接任何伺服器，也沒有分析工具或廣告追蹤。
+- 不收集使用統計、裝置資訊或位置，也不與任何第三方分享資料。
+- App 不使用相機，也不讀取您的照片。
+
+### 本機資料
+-
+牌桌預設（底、每台、花的算法、正花對照、圈風、自訂台數）與外觀主題，會儲存在您的裝置上。
+-
+解鎖完整版（訂閱或買斷）後，每一手算出台數時，會在本機存一筆紀錄：牌面、台數明細、金額與這一局的設定。最多保留最近
+200
+筆。同一手改牌或改設定後重新計算，會更新原紀錄、不另存新的；按「再算一手」或清除手牌後，即算新的一手。
+-
+以上資料存在本機。App 本身不會上傳；若您開啟 iOS 的 iCloud 或電腦備份，這些資料會隨裝置備份由
+Apple 依您的備份設定保存。
+
+### 保存期限、刪除與撤回
+- 資料會一直保存在您的裝置上，直到您刪除。
+-
+在「設定」›「牌局紀錄」可以刪除單筆紀錄，或清除全部紀錄；刪除 App 會一併清除所有設定與紀錄。
+- 我們沒有任何伺服器端資料，因此沒有可供申請刪除的帳號或雲端資料。
+- 本政策若有修改，會更新本頁並註明生效日期。生效日期：2026 年 12 月 15 日。
+
+### 購買
+-
+「胡了 完整版」可按月或按年訂閱（自動續訂，可隨時到 iPhone
+的訂閱項目取消）或一次買斷，解鎖牌局紀錄與自訂台數。付款、帳號、續訂與收據都由 Apple 的 App
+Store 處理。
+-
+App 不會收到您的付款資料、Apple 帳號或任何個人資料，只會從 iOS 得知這支手機是否已擁有完整版。
+-
+啟動或回到 App、開啟購買頁、購買、恢復購買、訂閱續訂或到期、管理訂閱時，由 iOS 向 App Store
+查詢價格與購買狀態；App 本身不連線到任何伺服器，也不另外記錄購買資訊。
+- App Store 隱私權標示仍為「未收集資料」（Data Not Collected）。
+
+### 聯絡方式
+對本政策有任何問題，請寄信到
+support@kairosaitech.com。
+
+### 本網站
+本網站是靜態網頁：不使用 Cookie 或
+localStorage，沒有分析工具、廣告追蹤或表單。字型與圖片都由本網站提供，不向第三方載入任何資源。代管服務商可能依一般做法留下連線紀錄（例如
+IP 位址與時間）。
+
+### English (summary)
+Hu Le collects no personal data and transmits nothing. Everything is computed on your iPhone: no
+account, the app connects to no server of ours (iOS itself contacts the App Store for the price
+and purchase status), no analytics, no ads, nothing shared with third parties. The app does not
+use the camera or read your photos. Result history and custom tai values are part of an in-app
+purchase ("胡了 完整版"), either a monthly or yearly auto-renewing subscription or a
+one-time buyout; purchases and renewals are handled entirely by Apple through the App Store. The
+app receives no payment or personal data, only whether this device owns the unlock, and stores
+nothing about the purchase itself. The App Store privacy label remains "Data Not Collected". The
+app stores on your device: table defaults (base, per-tai price, flower scoring, flower mapping,
+round wind, custom tai values), the appearance theme, and, once unlocked, a history of computed
+results (tiles, scoring lines, amounts and round settings, capped at the latest 200).
+Recalculating a hand before you clear it replaces that hand's record. You can delete a single
+entry or clear all history in Settings, or delete the app to remove everything. The app never
+uploads this data itself; if iCloud or computer backup is turned on, it is included in your
+device backup, which Apple handles under your backup settings. Contact:
+support@kairosaitech.com. This website is static:
+no cookies, no local storage, no analytics, no forms and no third-party resources. The hosting
+provider may keep ordinary access logs.
+
+## 使用條款｜胡了
+
+https://hule.kairosaitech.com/terms/
+
+### 授權條款
+「胡了」採用 Apple 標準授權應用程式終端使用者授權協議（Standard EULA）：閱讀 Apple 標準 EULA。
+
+### 使用須知
+- 台數與金額僅供參考。各地、各桌台規不同，請以開打前講好的規則為準。
+- 本 App 只做計算，不經手任何金錢，也不提供下注或賭博服務。
+- 請遵守您所在地的法律規定。
+
+### 完整版與訂閱
+-
+「胡了 完整版」可按月或按年訂閱，或一次買斷，解鎖牌局紀錄與自訂台數。付款由 Apple
+處理，App 不會拿到您的付款資料。
+-
+月費與年費方案會依所選週期（每月或每年）自動續訂，費用由您的 Apple 帳號扣款；到期前 24
+小時內會自動續訂並扣款，除非您在到期前至少 24 小時取消。
+-
+可隨時到 iPhone「設定」›「Apple
+帳號」›「訂閱項目」管理或取消，取消後可用到當期結束。買斷是一次購買，不是訂閱。
+- 換手機或重新安裝，可在「設定」按「恢復購買」。
+
+### 聯絡方式
+對本條款有任何問題，請寄信到
+support@kairosaitech.com。
+
+### English (summary)
+Hu Le uses Apple's standard EULA. Scores and amounts are for reference only; the app only
+calculates, handles no money and offers no betting or gambling. Follow the laws where you live.
+"胡了 完整版" is a monthly or yearly auto-renewing subscription, or a one-time buyout, and
+unlocks results history and custom tai values. Apple handles payment. A subscription renews at
+the end of each period unless you cancel at least 24 hours before it ends; manage or cancel it
+in iPhone Settings › Apple Account › Subscriptions, and it stays active until the period ends.
+The buyout is a single purchase, not a subscription. Restore purchases from Settings. Contact:
+support@kairosaitech.com.
+
+## 支援｜胡了
+
+https://hule.kairosaitech.com/support/
+
+### 「胡了」是什麼？
+台灣十六張麻將的計台工具。自己點選胡牌，門清、清一色、大三元，一台一台列出來。
+
+### 怎麼用
+-
+在 App
+首頁按「開始計台」。已經開始選牌時，首頁會顯示「繼續這手牌」；按「重新開始」會先問您是否清除。
+- 加入手牌：用鍵盤（萬／筒／條／字／花）點選，點錯的可刪除。
+-
+有吃、碰、明槓、暗槓的組合：先用鍵盤把牌加進手牌，按「加吃」「加碰」「加明槓」或「加暗槓」，在手牌區點選該組的牌，再按「完成這組」。
+- 加吃、加碰、加明槓、加暗槓四個按鈕一直都在，不用先動「門清」。
+- 完成吃、碰或明槓後，「門清」會自動關掉；暗槓不會。
+- 重新打開「門清」會把已加的吃、碰、明槓收回手牌（暗槓保留）。
+- 「點牌標胡」標出胡的那張。
+-
+牌數要對才能按「下一步，填這局」；花牌直接胡時不用湊滿牌數，但仍要先加一張牌並標為胡牌。牌面頁會提示「還差
+N 張才能下一步」或「多了 N 張，請先刪掉」。
+-
+按「下一步，填這局」：選莊家或閒家、連莊數、圈風與門風、自摸或放槍與特殊牌型（天胡、地胡、天聽、地聽、槓上、海底、搶槓等），再按「算出台數」。花牌要先在牌面頁的「花」分頁點選。
+- 看結果：每一條台數與台數總計、聽牌型態，以及各家應付金額。
+不確定怎麼算？App
+首頁的「先看範例」直接帶入平胡、清一色、大三元三種牌型走一遍。首頁的「台數表」可查看全部規則與算法說明。
+
+### 常見問題
+-
+我的牌局會上傳嗎？
+不會。所有計算都在裝置上完成。解鎖完整版後，每一手算出台數時會在本機存一筆紀錄（同一手重算會更新原紀錄），App
+不會上傳（若開啟
+iCloud／電腦備份，會隨裝置備份保存）；可在「設定」›「牌局紀錄」刪除單筆或清除全部。詳見隱私權政策。
+-
+底和每台在哪裡改？
+「設定」›「牌桌預設」，或在「這一局」的「金額」調整；兩邊改的都會存成下一把的預設。
+-
+需要帳號或網路嗎？ 不需要帳號，計台也不需要網路。啟動或回到
+App、開啟購買頁、購買、續訂或到期、恢復、管理完整版時，iOS 會向 App Store 查詢價格與購買狀態。
+-
+完整版包含什麼？
+月費或年費訂閱（自動續訂）或一次買斷，解鎖「牌局紀錄」與「自訂台數」。手動點牌、計台、範例、預設台數表、所有設定與主題都免費。
+-
+換手機或重新安裝後怎麼恢復？ 用同一個 Apple
+帳號登入，到「設定」›「完整版」按「恢復購買」，或在完整版頁面按「恢復購買」。
+-
+買了但沒解鎖？
+先按「恢復購買」。若顯示等待核准（例如家長同意／購買前詢問），核准後會自動解鎖。
+-
+怎麼取消訂閱？
+到 iPhone「設定」›「Apple 帳號」›「訂閱項目」，或在 App
+的完整版頁面按「管理訂閱」。取消後可用到當期結束；到期後不會新增紀錄，已存的紀錄仍可查看與刪除，自訂台數會回到預設（您改過的值會保留，重新訂閱後回來）。買斷沒有續訂，不需要取消。
+-
+退款怎麼辦？ 付款由 Apple 處理，請到 reportaproblem.apple.com
+申請；退款後完整版會自動關閉，已存的紀錄仍可在「設定」›「牌局紀錄」查看與刪除。
+- App 會拿到我的付款資料嗎？ 不會。App 只知道這支手機有沒有完整版。
+
+### 聯絡我們
+請寄信到 support@kairosaitech.com，附上 iOS
+版本、App 版本與問題截圖（若是算錯台，請附牌面）。
+
+### English (summary)
+Hu Le is a scoring calculator for Taiwanese 16-tile mahjong. Tap tiles in, and use the four add
+buttons (chow, pung, exposed kong, concealed kong), which are always available. Finishing a
+chow, pung or exposed kong turns the 門清 toggle off by itself; turning it back on returns those
+to the hand (concealed kongs stay). If a hand is unfinished, Home offers 繼續這手牌 and asks
+before 重新開始. Mark the winning tile; the next step is enabled once the tile count is right (a
+flower win needs no full hand, but still one tile marked as the winning tile), and the screen
+says how many tiles are missing or extra. Fill in the round context (dealer, streak, winds, win
+method; flowers are picked on the hand screen), and see every scoring line, the total tai, and
+what each player pays. Try the built-in samples (pinghu, pure flush, big three dragons) from the
+home screen, or browse the full rule table. No account; scoring works offline. Results history
+and custom tai values are unlocked by an in-app purchase ("胡了 完整版"), either a monthly
+or yearly auto-renewing subscription or a one-time buyout. Cancel the subscription in iPhone
+Settings › Apple Account › Subscriptions or from the app's 完整版 screen; restore on a new
+device from Settings › 完整版 › 恢復購買. Purchases and refunds are handled by Apple; the app
+only learns whether the unlock is owned. Results history is stored on the device; the app never
+uploads it, though iCloud or computer backup includes it if turned on. It can be deleted in
+Settings, including after a refund. Contact:
+support@kairosaitech.com.
